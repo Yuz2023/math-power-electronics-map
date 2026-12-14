@@ -62,6 +62,25 @@ Select any item to read its explanation and references, or expand it into a bipa
 - Recent results without peer review are marked "claimed".
 - The numbers in the examples come from one circuit with one set of component values, and most are simulation results. They are not design rules.
 
+## How to cite
+
+If the map helps your research, teaching or writing, please cite it:
+
+```bibtex
+@misc{li2026mathpemap,
+  author       = {Li, Yuzhuo and {contributors}},
+  title        = {Where Mathematical Problems Meet Power Electronics: An Interactive Map},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/Yuz2023/math-power-electronics-map},
+  note         = {Accessed: YYYY-MM-DD}
+}
+```
+
+- The map keeps changing, so replace `YYYY-MM-DD` with the date you used it. To point to an exact version, add the commit hash to `note`.
+- For a specific theorem, conjecture or result, please cite the original paper as well. References are listed with the items on the map, and it is worth checking them against the source first.
+- If you reuse the text or data, the [CC BY 4.0](LICENSE-DATA) license asks you to give credit, link to the license and say what you changed.
+
 ## License
 
 Content in `data/` and the text of the map: [CC BY 4.0](LICENSE-DATA). Code: [MIT](LICENSE).

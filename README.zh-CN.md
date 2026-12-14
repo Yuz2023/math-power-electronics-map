@@ -62,6 +62,25 @@
 - 近期没有经过同行评审的结果标为“有人声称”。
 - 例子里的数字来自一种电路、一组元件值，多数是仿真结果，不能当设计规则用。
 
+## 怎样引用
+
+如果这张图对你的研究、教学或写作有帮助，欢迎引用：
+
+```bibtex
+@misc{li2026mathpemap,
+  author       = {Li, Yuzhuo and {contributors}},
+  title        = {Where Mathematical Problems Meet Power Electronics: An Interactive Map},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/Yuz2023/math-power-electronics-map},
+  note         = {Accessed: YYYY-MM-DD}
+}
+```
+
+- 图的内容会不断更新，请把 `YYYY-MM-DD` 换成你查看的日期。要指明具体版本，可以在 `note` 里加上提交号（commit hash）。
+- 用到某一条定理、猜想或结果时，请同时引用原始论文。文献列在图上各条目里，引用前最好对照原文核对一下。
+- 转用图上的文字或数据时，按 [CC BY 4.0](LICENSE-DATA) 的要求注明出处、附上许可链接，并说明改了什么。
+
 ## 许可
 
 `data/` 里的内容和图上的文字：[CC BY 4.0](LICENSE-DATA)。代码：[MIT](LICENSE)。
