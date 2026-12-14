@@ -1,0 +1,27 @@
+name: Suggest a link
+description: A connection between two items, or to another discipline (English or Chinese / 中英文均可)
+title: "Link: "
+body:
+  - type: input
+    id: from
+    attributes:
+      label: From
+    validations:
+      required: true
+  - type: input
+    id: to
+    attributes:
+      label: To
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What connects them?
+      description: Is it the same problem, a shared tool, or only a resemblance?
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: References

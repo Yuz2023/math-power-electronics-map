@@ -1,0 +1,414 @@
+{
+  "nodes": [
+    {
+      "id": "d1_skolem",
+      "layer": "math",
+      "label": "Skolem problem",
+      "year": "1934",
+      "status": "open",
+      "brief": "Does a linear recurrence sequence have a term exactly equal to zero?",
+      "detail": "Given a linear recurrence sequence, does some term equal zero? In circuit terms: is the reading at some sampling instant exactly equal to the limit? The origin is Skolem's 1934 paper; the question of whether an algorithm exists was stated explicitly only in the 1970s. There are algorithms up to order 4; order 5 is open, and the only hard case left is two pairs of complex conjugate roots of equal modulus plus one smaller real root. Recent progress all depends on other conjectures. Nobody in engineering asks about exact equality, so the answer is not needed.",
+      "refs": [
+        {
+          "text": "2026 survey",
+          "url": "https://people.mpi-sws.org/~joel/publications/skolem_and_positivity_survey26.pdf"
+        },
+        {
+          "text": "Bilu et al. 2022",
+          "url": "https://arxiv.org/abs/2204.13417"
+        }
+      ]
+    },
+    {
+      "id": "d1_positivity",
+      "layer": "math",
+      "label": "Positivity problem",
+      "year": "c. 1976",
+      "status": "open",
+      "brief": "Is every term of a linear recurrence sequence nonnegative?",
+      "detail": "With a fixed switching pattern and one sample per period, \"the sampled current never exceeds the limit\" is exactly this problem when written out, with order equal to the number of state variables plus one. There are algorithms up to order 5, and up to order 9 without repeated roots; the general case of order 6 leads to old number-theory problems on approximation by fractions. The difficulty appears only when the margin is exactly zero: as soon as the limit is a little above the steady-state value, checking finitely many periods is enough, and there is a formula for how many. The only engineering question that really matches is no overshoot at all.",
+      "refs": [
+        {
+          "text": "Ouaknine–Worrell 2014",
+          "url": "https://arxiv.org/abs/1307.2779"
+        },
+        {
+          "text": "2026 survey",
+          "url": "https://people.mpi-sws.org/~joel/publications/skolem_and_positivity_survey26.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d1_evpos",
+      "layer": "math",
+      "label": "Ultimate Positivity",
+      "status": "open",
+      "brief": "Is the sequence nonnegative from some term on?",
+      "detail": "In circuit terms: will the limit still be exceeded after the transient has passed? Without repeated characteristic roots there are algorithms for every order, but they only answer yes or no and do not say from which term on. In general there are algorithms up to order 5, and order 6 runs into the same number-theory problems as Positivity. What engineering wants is precisely how long it takes, that is, the settling time, which the decay rate gives directly, so the answer to this problem is not used.",
+      "refs": [
+        {
+          "text": "Ouaknine–Worrell 2014b",
+          "url": "https://arxiv.org/abs/1309.1914"
+        }
+      ]
+    },
+    {
+      "id": "d1_orbit",
+      "layer": "math",
+      "label": "Higher-dimensional Orbit problem",
+      "year": "1986",
+      "status": "open",
+      "brief": "Multiplying repeatedly by the same matrix, does the state fall into a given subspace?",
+      "detail": "When the target is a point this is the Orbit problem, solved by Kannan and Lipton in 1986. When the target is a subspace, there are algorithms up to dimension 3, and dimension 4 has been open for about 40 years. When the target is a hyperplane it is the Skolem problem. In circuit terms: does the sampled state return exactly to steady state within finitely many samples? Deadbeat control in engineering is obtained by design: place all eigenvalues at zero, and after a few samples the deviation is zero by construction, so no decision procedure is needed.",
+      "refs": [
+        {
+          "text": "Chonev–Ouaknine–Worrell 2016",
+          "url": "https://arxiv.org/abs/1303.2981"
+        },
+        {
+          "text": "Bacik–Varonka 2026",
+          "url": "https://arxiv.org/abs/2601.18349"
+        }
+      ]
+    },
+    {
+      "id": "d1_cskolem",
+      "layer": "math",
+      "label": "Continuous Skolem problem",
+      "year": "c. 2008",
+      "status": "open",
+      "brief": "Does the solution of a linear differential equation have a zero?",
+      "detail": "Whether the current reaches the threshold within one switch state is, word for word, the bounded-time version of this problem; it is the closest match between circuits and mathematics in this chapter. The bounded version has an algorithm if Schanuel's conjecture holds; without a time bound, orders up to 8 also depend on that conjecture. But the difficulty appears only when the waveform exactly grazes the threshold. Comparators have offset and hysteresis, so numerical root finding plus a tolerance is enough, and design does not wait for the answer.",
+      "refs": [
+        {
+          "text": "Bell et al. 2010",
+          "url": "https://ar5iv.labs.arxiv.org/html/0809.2189"
+        },
+        {
+          "text": "Chonev et al. 2016",
+          "url": "https://arxiv.org/abs/1506.00695"
+        }
+      ]
+    },
+    {
+      "id": "d1_schanuel",
+      "layer": "math",
+      "label": "Schanuel's conjecture",
+      "year": "1966",
+      "status": "claimed",
+      "brief": "The exponential function creates no accidental algebraic relations between numbers.",
+      "detail": "If n numbers have no linear relation with integer coefficients, then among the 2n numbers formed by them and their exponentials, at least n have no polynomial relation with integer coefficients. Only special cases are proved; it is not even known whether e plus π is a fraction. The conjecture guarantees that a program deciding whether two numbers containing exponentials are equal always stops. In December 2026 a proof was claimed, not peer reviewed. In engineering it would be used only to prove that the waveform exactly grazes at some parameter value.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Schanuel%27s_conjecture"
+        }
+      ]
+    },
+    {
+      "id": "d1_tarski",
+      "layer": "math",
+      "label": "Tarski's exponential function problem",
+      "year": "c. 1950",
+      "status": "claimed",
+      "brief": "Is there a decision method for statements about real numbers that contain the exponential function?",
+      "detail": "Tarski proved that statements about real numbers using only addition, multiplication, comparison and quantifiers can all be decided mechanically. He then asked whether this still works when the exponential function is also allowed. Macintyre and Wilkie proved in 1996 that the answer is yes if Schanuel's conjecture holds. The switching-instant equations of circuits contain exponentials and sines and seem to have to wait for it, but engineering uses numerical root finding and a tolerance, and with slight relaxation ready-made algorithms exist. The year of the problem follows common accounts; we did not check it against the original.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Tarski%27s_exponential_function_problem"
+        }
+      ]
+    },
+    {
+      "id": "d1_pam",
+      "layer": "math",
+      "label": "Reachability for 1-D piecewise-affine maps",
+      "year": "1994",
+      "status": "open",
+      "brief": "Iterating a function made of two linear pieces, can it reach a given point exactly?",
+      "detail": "An interval is split into two pieces, each with a linear function, all coefficients being fractions. Starting from one fraction, can another fraction be reached exactly? Posed in 1994 and unsolved even with only two pieces; there are algorithms when both pieces cover the whole interval or when the images of the two pieces do not overlap. Peak current-mode control without slope compensation is exactly such a map, but engineering wants the stability condition, the current range and the long-run average. All three have answers, and nobody asks whether a certain point is reached from an exact initial value.",
+      "refs": [
+        {
+          "text": "Ghahremani–Kelmendi–Ouaknine 2023",
+          "url": "https://arxiv.org/abs/2301.09752"
+        },
+        {
+          "text": "Varonka–Watanabe 2026",
+          "url": "https://arxiv.org/abs/2502.19923"
+        }
+      ]
+    },
+    {
+      "id": "d1_mahler",
+      "layer": "math",
+      "label": "Mahler's 3/2 problem",
+      "year": "1968",
+      "status": "open",
+      "brief": "Multiplied by powers of 3/2, can the fractional part always stay below one half?",
+      "detail": "Mahler asked whether there is a positive number whose products with all powers of 3/2 always have fractional part less than 1/2; he conjectured there is none. In peak current-mode control at a duty ratio of 0.6 the deviation is multiplied each period by exactly minus 3/2, which looks like the same thing. The difference is in the rounding: the circuit removes the integer part once every period and then multiplies, while Mahler's sequence does all the multiplications first and removes it once. The literature says only that the two are similar and does not derive one from the other, so this is only an analogy.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Mahler%27s_3/2_problem"
+        },
+        {
+          "text": "Kurganskyy–Potapov 2015",
+          "url": "https://arxiv.org/abs/1510.04121"
+        }
+      ]
+    },
+    {
+      "id": "d1_finite",
+      "layer": "thm",
+      "label": "With margin, finitely many periods suffice",
+      "status": "proved",
+      "brief": "With decay and a margin, if the first N periods stay within the limit, it is never exceeded.",
+      "detail": "Suppose the deviation is at most C times ρ to the power k and the limit is m above the steady-state reading. Then from period N on the limit can no longer be exceeded, where N is ln(C/m) divided by ln(1/ρ), rounded up. The proof uses only a geometric series. C cannot be replaced by the initial current deviation, because a deviation on the capacitor later turns into current."
+    },
+    {
+      "id": "d1_inner",
+      "layer": "thm",
+      "label": "Correction between check points",
+      "status": "proved",
+      "brief": "Between two check points the waveform rises at most M times the interval squared divided by 8 above them.",
+      "detail": "If there is no switching action within an interval and the second derivative is not below minus M, the waveform does not exceed the larger end value plus M times the interval squared divided by 8, and this coefficient cannot be made smaller. The proof subtracts a parabola to obtain a convex function. At the turn-off instant the current has a sharp peak, which must also be a check point."
+    },
+    {
+      "id": "d1_delta",
+      "layer": "thm",
+      "label": "Decision with a tolerance",
+      "year": "2012",
+      "status": "proved",
+      "brief": "If the threshold may be relaxed slightly, problems with exponentials and sines can always be decided.",
+      "detail": "Given a positive tolerance, require only one of two answers: the threshold is definitely not reached, or it is reached once the threshold is relaxed by that amount. Then, over a bounded time range, inequality problems with exponentials and sines always have an algorithm; the problem is NP-complete. The offset and hysteresis of a comparator are a ready-made tolerance, so threshold-crossing questions do not have to wait for Schanuel's conjecture.",
+      "refs": [
+        {
+          "text": "Gao–Avigad–Clarke 2012",
+          "url": "https://arxiv.org/abs/1204.3513"
+        }
+      ]
+    },
+    {
+      "id": "d1_overshoot",
+      "layer": "eng",
+      "label": "No overshoot at all",
+      "status": "partial",
+      "brief": "Which gains make the step response never exceed the reference at all?",
+      "detail": "A loop with integral action has zero steady-state error, so no overshoot means that every term of the error sequence is nonnegative, which is exactly the zero-margin case. For a current loop with two state variables there is a formula: the integral gain per sample must not exceed (1 minus a) times the proportional gain, where a is the decay of the current per sample; the equivalent integral time is about equal to the inductor time constant. With as many as six state variables there is no general method. If 1% overshoot is allowed, the problem becomes a check of finitely many periods.",
+      "refs": [
+        {
+          "text": "Malik–Darbha–Bhattacharyya 2009",
+          "url": "https://skoge.folk.ntnu.no/prost/proceedings/acc09/data/papers/1312.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d1_cross",
+      "layer": "eng",
+      "label": "Switching instants and grazing",
+      "status": "solved",
+      "brief": "When does the waveform reach the threshold, and how sensitive is this near grazing?",
+      "detail": "The switching instants of peak current-mode control, hysteresis control and overcurrent comparison are set by an equation with exponentials and sines and are found numerically. When the threshold is close to the highest point of the waveform, the crossing instant varies as the square root of the difference: in the example buck, a threshold lower by 1 mA makes it half a microsecond earlier, and a slightly higher threshold is never reached. This sensitivity is what engineers really have to watch; the remedy is to avoid grazing and to provide hysteresis and a tolerance."
+    },
+    {
+      "id": "d1_pcm",
+      "layer": "eng",
+      "label": "Peak current-mode control",
+      "status": "solved",
+      "brief": "Is slope compensation needed above half duty ratio, and in what range does the current stay?",
+      "detail": "With the output voltage taken as constant, the current deviation is multiplied each period by minus D/(1−D), so it grows once the duty ratio exceeds one half. A compensation slope greater than half the difference between the falling and rising slopes makes it stable. When unstable, the current still stays within a fixed range below the reference, and its long-run average can also be computed. All of this has complete answers and does not depend on the open problem on piecewise-linear maps."
+    },
+    {
+      "id": "d1_a_margin",
+      "layer": "act",
+      "label": "Keep a margin and check N periods",
+      "brief": "Do not set the limit right at the steady-state value; check finitely many periods according to the formula.",
+      "detail": "First compute ρ, the largest eigenvalue modulus of the period map, and the envelope coefficient C; then the margin m gives the number of periods N to check. In each period check two points, the start of the period and the switching instant, and add the correction in between. This assumes nominal component values, no limiter action and no discontinuous conduction. If the eigenvalues are not simple, estimate the envelope from the decay of the stored energy instead; this needs only component values but requires checking somewhat more periods."
+    },
+    {
+      "id": "d1_a_over",
+      "layer": "act",
+      "label": "State the overshoot limit as a positive number",
+      "brief": "Write \"at most 1%\" in the specification, not \"zero overshoot\".",
+      "detail": "In the example current loop, zero overshoot requires an integral time of about 40 ms, while allowing 1% needs only 14.6 ms. A little margin in the specification both relaxes the gains and avoids the case that has no general decision method. The example has no computation delay and no limiter; both must be added and the numbers recomputed for a real current loop."
+    },
+    {
+      "id": "d1_a_slope",
+      "layer": "act",
+      "label": "Slope compensation and hysteresis",
+      "brief": "Add a slope by the textbook rule, and give the comparator hysteresis.",
+      "detail": "Make the compensation slope greater than half the difference between the falling and rising slopes; it is usually set to between half and one times the falling slope. Give the comparator hysteresis and keep the threshold away from the highest point of the waveform, so that the switching instant is not overly sensitive to offset. In simulation, reduce the step size and set a zero-crossing tolerance so that no crossing is missed. With output-voltage ripple or an outer loop the boundary moves, and it must be rechecked for the actual loop."
+    },
+    {
+      "id": "d1_f_pam",
+      "layer": "form",
+      "label": "1-D two-piece map",
+      "brief": "Each period updates the current once, along one of two straight lines.",
+      "detail": "For a buck with peak current-mode control, no slope compensation, output voltage taken as constant and resistance neglected, let y be the difference between the reference and the current at the start of the period, divided by the falling slope times the period, and let a be D/(1−D). If y is at most 1/a, the switch turns off within this period and the next value is 1−ay; otherwise it conducts for the whole period and the next value is y−1/a. The periodic operation is at 1/(1+a). When the duty ratio exceeds one half the deviation grows, but y always stays between 0 and 1."
+    }
+  ],
+  "links": [
+    {
+      "from": "d1_skolem",
+      "to": "f_linrec",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Under a fixed switching pattern the sampled readings form a linear recurrence, and being exactly equal to the limit means that some term is zero. But nobody designs for exact equality, and measurement cannot resolve it."
+    },
+    {
+      "from": "d1_positivity",
+      "to": "f_linrec",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "\"The sampled current never exceeds the limit\" means that every term of the sequence is nonnegative. With a margin, a geometric series gives the number of periods to check, and the general solution is not needed."
+    },
+    {
+      "from": "d1_evpos",
+      "to": "f_linrec",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Whether the limit will still be exceeded after the transient is exactly this problem. The algorithm answers only yes or no, without a time; the settling time that engineering wants follows directly from the decay rate."
+    },
+    {
+      "from": "d1_orbit",
+      "to": "f_linrec",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Whether the sampled state returns exactly to steady state within finitely many samples has the same form. Deadbeat behavior is designed by placing eigenvalues, not decided by a procedure."
+    },
+    {
+      "from": "d1_finite",
+      "to": "f_linrec",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "When the map decays and the limit has a margin, if the first N periods stay within the limit, it is never exceeded. N has a formula, and the proof uses only a geometric series."
+    },
+    {
+      "from": "d1_finite",
+      "to": "e_limit",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It turns \"never exceeds the limit\" into a check of finitely many periods."
+    },
+    {
+      "from": "d1_finite",
+      "to": "e_settle",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The same envelope also gives the number of periods needed for the deviation to fall within a given range, that is, an upper limit on the settling time."
+    },
+    {
+      "from": "d1_inner",
+      "to": "e_limit",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "Checking only the start and the switching instant of each period, plus M times the interval squared divided by 8 within each interval, covers all instants."
+    },
+    {
+      "from": "f_linrec",
+      "to": "d1_overshoot",
+      "kind": "ideal",
+      "verdict": "missing",
+      "why": "No overshoot is Positivity with exactly zero margin. With two state variables there is a formula; from six on there is no general method, and design needs the whole range of gains."
+    },
+    {
+      "from": "d1_positivity",
+      "to": "d1_overshoot",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "A zero-overshoot specification is, word for word, its zero-margin case. A solution would allow a decision for each set of gains, but drawing the boundary of the gains would still be separate work."
+    },
+    {
+      "from": "d1_overshoot",
+      "to": "d1_a_over",
+      "kind": "empirical",
+      "verdict": "works",
+      "why": "Changing the specification from zero to a small positive number creates a margin, so finitely many periods can be checked; in the example the integral time shrinks from 40 ms to 14.6 ms."
+    },
+    {
+      "from": "d1_cskolem",
+      "to": "f_exp",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Whether the current reaches the threshold within one interval is the bounded version of the continuous Skolem problem. It is hard only at exact grazing, and real hardware has a tolerance."
+    },
+    {
+      "from": "d1_schanuel",
+      "to": "f_exp",
+      "kind": "tool",
+      "verdict": "unused",
+      "why": "It guarantees that a program deciding whether two numbers containing exponentials are equal will stop. Without grazing, root finding succeeds directly and the conjecture is not used."
+    },
+    {
+      "from": "d1_tarski",
+      "to": "f_exp",
+      "kind": "tool",
+      "verdict": "unused",
+      "why": "The switching-instant equations contain exponentials and sines and belong to the kind of statement it asks about. Once a tolerance is allowed, algorithms already exist, so there is no need to wait for it."
+    },
+    {
+      "from": "f_exp",
+      "to": "d1_cross",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Within one interval the solution is an exponential times a sine. The instant at which it reaches the threshold is set by this equation and is found numerically."
+    },
+    {
+      "from": "d1_delta",
+      "to": "d1_cross",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "A comparator has offset and hysteresis anyway. Once the threshold may be relaxed by that amount, decisions involving exponentials and sines can always be completed."
+    },
+    {
+      "from": "d1_cross",
+      "to": "d1_a_slope",
+      "kind": "empirical",
+      "verdict": "works",
+      "why": "Near grazing the switching instant is sensitive in a square-root manner. Hysteresis and staying away from the highest point are the practical remedies."
+    },
+    {
+      "from": "d1_pam",
+      "to": "d1_f_pam",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Peak current-mode control without compensation is a two-piece linear map. What is open is whether a certain point is reached from an exact initial value, which engineering does not ask."
+    },
+    {
+      "from": "d1_f_pam",
+      "to": "d1_pcm",
+      "kind": "ideal",
+      "verdict": "works",
+      "why": "With the output voltage taken as constant and resistance neglected, the current map over one period has only two pieces, and the stability condition and the range can be computed directly."
+    },
+    {
+      "from": "d1_mahler",
+      "to": "d1_f_pam",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Both multiply repeatedly by 3/2, but the circuit removes the integer part once every period, while Mahler's sequence removes it only once at the end. They are not the same sequence."
+    },
+    {
+      "from": "d1_pcm",
+      "to": "d1_a_slope",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "When the compensation slope is greater than half the difference between the falling and rising slopes, the deviation shrinks every period. This is the textbook rule."
+    },
+    {
+      "from": "e_limit",
+      "to": "d1_a_margin",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "If the limit is slightly above the long-run steady state, the check becomes finite. As the margin shrinks, the number of periods grows only logarithmically."
+    },
+    {
+      "from": "f_linrec",
+      "to": "e_limit",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The limit minus the sampled reading satisfies a linear recurrence with fixed coefficients, whose order is the number of state variables plus one. Every term being nonnegative means that the limit is never exceeded."
+    }
+  ]
+}

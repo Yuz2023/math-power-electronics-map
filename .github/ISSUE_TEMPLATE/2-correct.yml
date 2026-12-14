@@ -1,0 +1,22 @@
+name: Correct an item
+description: A wrong statement, an outdated status or a missing reference (English or Chinese / 中英文均可)
+title: "Change: "
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Which item or link?
+      description: Its name on the map, or its id
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: Source
+      description: A reference, a calculation, or your own experience (please say which)

@@ -1,0 +1,324 @@
+{
+  "nodes": [
+    {
+      "id": "d8_corner",
+      "layer": "thm",
+      "label": "A ratio of affine terms peaks at a corner",
+      "year": "1945",
+      "status": "proved",
+      "brief": "If the reading is monotone in each component value, the worst case is at a corner of the tolerance box.",
+      "detail": "With the other component values fixed, if the reading is a ratio of first-degree expressions in one component value and the denominator does not change sign, it is monotone in that direction. Move each component to an end point in turn and one ends at a corner. Voltages and currents of a resistive network with independent DC sources satisfy this; LC resonance amplitudes and load power do not. In the LC filter example the largest amplification at the four corners is 10.89 times, while one point inside the box gives 22.22 times.",
+      "refs": [
+        {
+          "text": "Bode 1945"
+        },
+        {
+          "text": "Middlebrook 1989"
+        }
+      ]
+    },
+    {
+      "id": "d8_vertex",
+      "layer": "thm",
+      "label": "Worst input of a linear system is at an end point",
+      "status": "proved",
+      "brief": "When the system is linear and the samples are independent, maximize each sample separately.",
+      "detail": "Expand the recurrence: the reading is the sum of the contributions of the disturbance at each sample, each term is of first degree in the disturbance, and maximizing it alone puts it at an end point. With limiting the contributions cannot be added, and with a slew limit the samples are tied to each other. With two storage elements, real eigenvalues and a change in the source term only, it also follows that the worst sequence is a single step."
+    },
+    {
+      "id": "d8_peaks",
+      "layer": "thm",
+      "label": "With staggering, the sum of single peaks is reached",
+      "status": "proved",
+      "brief": "In a linear network, the sum of the individual peaks of the units is the worst case.",
+      "detail": "When each unit acts only once and only the instant can be chosen, the total deviation does not exceed the sum of the individual peaks, and aligning the peak instants reaches it exactly. Simultaneous action is worst if and only if the responses of the units share a common peak instant. In the example of two bus sections, simultaneous loading drops the voltage by 31.3 V, and loading staggered by 236 µs drops it by 46.7 V. The proof uses only linear superposition, so no search over the stagger time is needed."
+    },
+    {
+      "id": "d8_adt",
+      "layer": "thm",
+      "label": "Average dwell-time theorem",
+      "year": "1999",
+      "status": "proved",
+      "brief": "If every level is stable and level changes are slow enough, the system is stable.",
+      "detail": "If the levels share one equilibrium and each decays exponentially, the system converges when the average dwell time exceeds \"the logarithm of the storage conversion factor divided by the decay rate\". For a second-order voltage loop this can be written as ln(Ωmax/Ωmin)/a. In the example with two gains, 4 and 20, the formula gives 24.57 µs, and changing once every 23.4 µs on average already diverges, so the formula is conservative by only about 5%.",
+      "refs": [
+        {
+          "text": "Liberzon–Morse 1999",
+          "url": "https://www.eng.yale.edu/controls/1999/basic.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d8_quad",
+      "layer": "thm",
+      "label": "When a common quadratic form exists",
+      "status": "proved",
+      "brief": "Second-order loop: the difference of the two frequencies is less than the damping coefficient a.",
+      "detail": "For x″+ax′+κ(t)x=0 with κ varying arbitrarily between p² and q², a common quadratic storage function exists if and only if q−p<a. This is only a sufficient condition: other storage functions, such as polyhedral ones, may still work. When the matrix inequality has no solution, one can therefore write only \"not proved\"."
+    },
+    {
+      "id": "d8_nsame",
+      "layer": "thm",
+      "label": "Two eigenvalue sets of identical parallel units",
+      "status": "proved",
+      "brief": "N identical units in parallel split into two single-unit problems.",
+      "detail": "For N identical units with the same operating point and sampling instants and a shared grid impedance Z, the characteristic roots are exactly those of \"one unit connected to N times Z\" plus those of \"one unit connected to an ideal voltage source\" (repeated N−1 times). The difference of two units eliminates the voltage of the common point and gives the latter set; the average sees N times the impedance and gives the former. Checking only the former misses instability of the circulating current."
+    },
+    {
+      "id": "d8_f_gain",
+      "layer": "form",
+      "label": "Second-order voltage loop with switched gains",
+      "brief": "The error gain acts like a spring stiffness; the damping coefficient does not change.",
+      "detail": "For the averaged model of a synchronous buck converter with a voltage loop, eliminating the current gives x″+ax′+κ(t)x=0. Here a is set by the series resistance, the current feedback and the load, and κ varies with the error gain or the input voltage. Level changes and input-voltage variation both become \"a spring whose stiffness varies with time\"; if the order of back-and-forth energy transfer is right, the swing keeps growing."
+    },
+    {
+      "id": "d8_f_bus",
+      "layer": "form",
+      "label": "Bus with current and slew limits",
+      "brief": "The current reference has upper and lower limits, and its change per sample is limited too.",
+      "detail": "The bus capacitor is supplied by a controlled converter; the current reference is limited between 0 and an upper limit, changes by at most a fixed amount per sample, and the leg voltage is one sample late. One step is piecewise linear, and linear superposition no longer holds. A sequence such as load, unload, reload can then be worse than one full step."
+    },
+    {
+      "id": "d8_f_droop",
+      "layer": "form",
+      "label": "Droop plus line-current equations",
+      "brief": "Is the line current a differential equation or an algebraic impedance?",
+      "detail": "A grid-forming inverter is connected to a stiff bus through resistance and inductance. With the line written as differential equations, the characteristic polynomial has order five; with an algebraic impedance it has order three, everything else being the same. In the example of a short low-voltage line, the upper limit of the active-power droop is 1.42% from the former and 15.7% from the latter. With an additional 1 mH coupling inductance, the former rises to 7.3%."
+    },
+    {
+      "id": "d8_e_worst",
+      "layer": "eng",
+      "label": "How to test for the worst load",
+      "status": "partial",
+      "brief": "Is a single step, or loading everything at once, enough?",
+      "detail": "Dynamic tests often apply only one full step, or make all loads act at once. This is enough for linear, overdamped circuits; it misses cases when there is a weakly damped resonance, a current slew limit, or loads connected at different locations. For a linear network the worst case can be computed directly from the step responses; with current limiting one can only search, and then separately prove a range as the upper limit."
+    },
+    {
+      "id": "d8_e_reduce",
+      "layer": "eng",
+      "label": "Can a reduced model be trusted?",
+      "status": "partial",
+      "brief": "Treating the inner loop as ideal and the line as an impedance.",
+      "detail": "When the outer loop is designed, the current loop is taken to follow immediately and the line is taken as an algebraic impedance. For an outer loop with a single capacitor, the bandwidth ratio can be looked up from the required damping: for damping ratios above 0.5 a factor of 5 is enough; at 0.1 even a factor of 10 leaves only half. Cable resonance on the load side, a constant-power load together with current limiting, and short low-voltage lines: all three situations have counterexamples."
+    },
+    {
+      "id": "d8_e_scr",
+      "layer": "eng",
+      "label": "Is short-circuit ratio a valid criterion?",
+      "status": "partial",
+      "brief": "If the grid is strong enough, is the system always stable?",
+      "detail": "For an ideal current loop plus a PLL there is a closed-form threshold that can serve as a quick screen. With the current loop added and no voltage feedforward, the threshold can move from 1.04 to 3.14; with a capacitor at the common point, the system can be unstable at a short-circuit ratio of 34 and stable at 5.1. The short-circuit ratio measures strength at the fundamental frequency and does not cover resonances at several hundred hertz and above.",
+      "refs": [
+        {
+          "text": "Xin et al. 2017",
+          "url": "https://arxiv.org/abs/1708.08046"
+        }
+      ]
+    },
+    {
+      "id": "d8_a_scan",
+      "layer": "act",
+      "label": "Scan finely where the resonance crosses",
+      "brief": "Besides the four corners, watch the frequency band swept by the resonance.",
+      "detail": "First list all resonant frequencies within the tolerance range and see whether they cross the drive frequency, the negative-damping band caused by delay, or half the sampling frequency. If they do, scan finely along that parameter, with the step set by \"rate of change times half the step is less than the margin\"; or add damping so that the conclusion does not depend on where the resonance falls. If the margin cannot be given, write only \"no problem was found at these points\"."
+    },
+    {
+      "id": "d8_a_test",
+      "layer": "act",
+      "label": "Load, unload, reload",
+      "brief": "Place the second loading where the upstream current is lowest.",
+      "detail": "For a bus whose upstream has a current slew limit, add to the dynamic tests a \"load, unload, reload\" sequence, with the second loading placed when the upstream current reference has fallen to its lowest. With loads at several locations, first apply a unit step at each location, record the peak and its instant, and then load in the order that aligns the peaks. Also try separately the case where only one unit acts."
+    },
+    {
+      "id": "d8_a_twice",
+      "layer": "act",
+      "label": "Check the single-unit model twice",
+      "brief": "Once with N times the grid impedance, once with an ideal voltage source.",
+      "detail": "Identical units in parallel: check the single-unit model twice, once connected to N times the grid impedance and once to an ideal voltage source; for phased commissioning, check for every number from 1 to N. Several models of unit: first combine identical ones into one unit, then judge the stability of each combination with full unit models that include sampling and delay. With a capacitor at the common point, also check the resonance for each grid inductance."
+    },
+    {
+      "id": "d8_a_dwell",
+      "layer": "act",
+      "label": "Set a minimum dwell for each level",
+      "brief": "First compare the frequency difference with the damping, then set the dwell time.",
+      "detail": "First see whether the difference between the natural frequencies of the highest and lowest levels is less than the damping coefficient; if so, any level changes are stable. Otherwise use the formula to set the shortest average dwell time. If levels change according to the error, put the hysteresis and the detection delay into the model and check from the largest deviation that can actually occur, not only from the threshold; the slower the detection, the more a recheck is needed."
+    }
+  ],
+  "links": [
+    {
+      "from": "d8_corner",
+      "to": "f_param",
+      "kind": "tool",
+      "verdict": "broken",
+      "why": "DC readings of a resistive network satisfy the assumption, so checking corners is enough. An amplitude with resonance is not a ratio of first-degree expressions; when the tolerance range encloses the resonance point, the maximum is inside the box."
+    },
+    {
+      "from": "f_param",
+      "to": "d8_a_scan",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "Stability at the four corners does not imply stability inside, so scan finely in the direction in which the resonant frequency changes, and leave a margin at each scan point according to the rate of change of the reading."
+    },
+    {
+      "from": "e_tol",
+      "to": "d8_a_scan",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "A tolerance check must first distinguish the type of reading: check corners for a DC resistive network; with resonance, scan along the direction of the inductance–capacitance product."
+    },
+    {
+      "from": "d6_my",
+      "to": "f_pll",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "A PLL has two state variables, but where the phase error exceeds 90° the linearization is unstable, so the assumption of the theorem is not met and cycle slip does not contradict it."
+    },
+    {
+      "from": "d8_vertex",
+      "to": "d8_f_bus",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "Adding the contributions of the samples relies on linearity. Once the current reference hits its limit they can no longer be added, and a load at intermediate values can be worse than one using only the two end values."
+    },
+    {
+      "from": "d8_vertex",
+      "to": "d8_e_worst",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "For a linear circuit without limiting, taking an end point at each sample gives the worst case; if it is overdamped and only the source term changes, this reduces further to a single step."
+    },
+    {
+      "from": "d8_peaks",
+      "to": "d8_e_worst",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "On a linear bus, apply one unit step at each location and add the peaks: this is the worst drop when each acts once, with no search over the stagger time."
+    },
+    {
+      "from": "d8_f_bus",
+      "to": "d8_e_worst",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The control law, limits and slew limit of the bus are written into the discrete model item by item, with the load sequence as input, so different load sequences can be compared directly."
+    },
+    {
+      "from": "d8_f_bus",
+      "to": "e_limit",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The question is whether the bus voltage exceeds its limits under any load sequence, while the current limit and the slew limit are active."
+    },
+    {
+      "from": "d8_e_worst",
+      "to": "d8_a_test",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "When the second loading comes just as the upstream current has fallen to its lowest, the shortfall is larger than in a single step, so this order must be tested specifically."
+    },
+    {
+      "from": "d8_adt",
+      "to": "d8_f_gain",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The two levels of the voltage loop share one equilibrium and have the same damping coefficient. The storage conversion factor is the square of the frequency ratio, so the formula can be written directly in component values."
+    },
+    {
+      "from": "d8_quad",
+      "to": "d8_f_gain",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "When the difference of the two frequencies is less than the damping coefficient, a common storage function exists, and any level change and any variation is stable. When it is greater, this method gives no conclusion."
+    },
+    {
+      "from": "d8_quad",
+      "to": "f_cert",
+      "kind": "same",
+      "verdict": "works",
+      "why": "It solves the matrix inequality completely in the second-order case, giving the exact condition for existence, and makes clear that \"no solution\" only means that functions of this shape are not enough."
+    },
+    {
+      "from": "d8_f_gain",
+      "to": "e_switchstab",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Stepped gains and input-voltage variation both reduce to a spring whose stiffness varies with time. Even if every level decays, switching back and forth can still feed in energy every half cycle."
+    },
+    {
+      "from": "f_switch",
+      "to": "d8_a_dwell",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The deviation is multiplied by different matrices in turn. If changes come only after enough multiplications, the decay of each level itself outweighs the growth of the stored energy at a level change."
+    },
+    {
+      "from": "e_switchstab",
+      "to": "d8_a_dwell",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "In practice, switching stability with stepped control comes down to one number, how long each level must be held at least, or to one inequality, the frequency difference is less than the damping coefficient."
+    },
+    {
+      "from": "d6_average",
+      "to": "e_ripple",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "The theorem covers switching instants set by a clock and a sawtooth. Peak current-mode control turns off when the current reaches a threshold; above half duty ratio without compensation, even the average value deviates."
+    },
+    {
+      "from": "d6_average",
+      "to": "d8_e_reduce",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It shows that the averaged model can be trusted when switching is fast enough, but not how fast is enough, so for a specific circuit one must still check against the period-by-period model."
+    },
+    {
+      "from": "d8_f_droop",
+      "to": "d8_e_reduce",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Write the same line as differential equations or as an algebraic impedance, with everything else unchanged, and compare the stability thresholds of the two polynomials: this shows the price of leaving out line transients."
+    },
+    {
+      "from": "d8_f_droop",
+      "to": "e_parallel",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The circulating current of two droop inverters, into one and out of the other, does not pass through the grid. It is as if each were connected to an ideal voltage source, which is exactly this model; if the line is too short, it is unstable."
+    },
+    {
+      "from": "d8_nsame",
+      "to": "e_parallel",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Stability of identical units in parallel is exactly equivalent to stability of both single-unit problems. This explains both why more units become unstable and why the circulating current must be checked separately."
+    },
+    {
+      "from": "d8_nsame",
+      "to": "d8_e_scr",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "For identical units, computing the short-circuit ratio from the total capacity rests on the fact that N units in parallel are equivalent to one unit connected to N times the grid impedance."
+    },
+    {
+      "from": "f_pll",
+      "to": "d8_e_scr",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "With an ideal current loop and a purely inductive grid, the short-circuit-ratio threshold has a closed form; with the current loop and a capacitor at the common point added, the threshold changes greatly, and a strong grid may even be the unstable one."
+    },
+    {
+      "from": "e_parallel",
+      "to": "d8_a_twice",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "Parallel stability splits into two single-unit problems, so both the single-unit model and the single-unit test need both connections. Leaving out the ideal voltage source misses the circulating current."
+    },
+    {
+      "from": "d8_e_scr",
+      "to": "d8_a_twice",
+      "kind": "empirical",
+      "verdict": "works",
+      "why": "The short-circuit ratio serves only as a quick screen. To really judge stability, use a single-unit model that includes the current loop, feedforward and capacitor, connected to the converted grid impedance."
+    }
+  ]
+}

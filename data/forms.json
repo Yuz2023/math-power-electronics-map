@@ -1,0 +1,273 @@
+{
+  "nodes": [
+    {
+      "id": "f_linrec",
+      "layer": "form",
+      "label": "Linear recurrence",
+      "brief": "Fixed switching pattern: every period multiplies by the same matrix and adds the same constant.",
+      "detail": "With a fixed switching pattern, x₍ₖ₊₁₎ = Φxₖ + g. Write dₖ for the limit minus the sampled current and eliminate the other state variables: dₖ then satisfies a linear recurrence with constant coefficients, whose order is the number of state variables plus one. \"Never exceeds the limit\" means that this sequence is never negative.",
+      "demo": "margin"
+    },
+    {
+      "id": "f_switch",
+      "layer": "form",
+      "label": "Matrix products in any order",
+      "brief": "Several operating modes alternate, and the deviation is multiplied by a different matrix each time.",
+      "detail": "One period of each mode corresponds to a matrix, and the switching order is arbitrary. Even if the eigenvalues of each of two matrices are all less than 1, multiplying them alternately can still diverge, because one turns the deviation into a direction that the other amplifies.",
+      "demo": "switch"
+    },
+    {
+      "id": "f_sat",
+      "layer": "form",
+      "label": "Piecewise-linear loop with a limiter",
+      "brief": "A limiter acts as a gain between 0 and 1 that can change every sample.",
+      "detail": "After limiting, the references u₁ and u₂ of two waveforms satisfy sat(u₁) − sat(u₂) = θ(u₁ − u₂), 0 ≤ θ ≤ 1. Checking stability for each fixed θ does not cover the case where θ changes from sample to sample.",
+      "demo": "sat"
+    },
+    {
+      "id": "f_lcp",
+      "layer": "form",
+      "label": "Diode complementarity conditions",
+      "brief": "The current and the reverse voltage are both nonnegative, and at least one is zero.",
+      "detail": "i ≥ 0, v ≥ 0, iv = 0. Take two waveforms; the product of the differences is (i₁−i₂)(v₁−v₂) = −i₁v₂ − i₂v₁ ≤ 0: a diode injects no energy into the difference of two waveforms."
+    },
+    {
+      "id": "f_exp",
+      "layer": "form",
+      "label": "Exponential-sine threshold crossing",
+      "brief": "The switching instant is set by the waveform reaching a threshold.",
+      "detail": "In an interval with an LC circuit, i(t) = I₀ + e^(−αt)(A cos ωt + B sin ωt). The instant at which it first reaches the threshold can only be found by numerical root finding; only when it exactly grazes the threshold must one decide whether two numbers containing exponentials are equal."
+    },
+    {
+      "id": "f_sine",
+      "layer": "form",
+      "label": "Sinusoidally coupled equations",
+      "brief": "Several converters pull on each other through the lines.",
+      "detail": "The power sent over a line is V₁V₂ sin(δ₁−δ₂)/X. Adding droop gives δ̇ᵢ = ωᵢ − Σⱼ Kᵢⱼ sin(δᵢ−δⱼ), the same equations as the Kuramoto model. Assumptions: purely inductive lines, constant voltage magnitudes, unfiltered power."
+    },
+    {
+      "id": "f_pll",
+      "layer": "form",
+      "label": "Second-order PLL equation",
+      "brief": "Like a pendulum, but the damping changes sign with position.",
+      "detail": "ë + 2ζωₙ cos(e) ė + ωₙ² sin(e) = 0. Once the phase error exceeds 90° the damping becomes negative, so small-signal stability does not mean that the PLL can relock.",
+      "demo": "pll"
+    },
+    {
+      "id": "f_poly",
+      "layer": "form",
+      "label": "Polynomial systems",
+      "brief": "After a change of variables, harmonic-elimination equations are polynomial equations.",
+      "detail": "cos 5α and cos 7α are both polynomials in cos α, so \"eliminate the 5th and 7th harmonics\" is a system of polynomial equations. In general there is no formula for the number of solutions."
+    },
+    {
+      "id": "f_int",
+      "layer": "form",
+      "label": "Optimization over finite levels",
+      "brief": "Pick the best sequence from a finite set of switch states.",
+      "detail": "A three-phase three-level converter has 27 states per step, so five steps already give about 14.35 million combinations. An actual search prunes as it goes, and the vast majority of combinations are never computed."
+    },
+    {
+      "id": "f_graph",
+      "layer": "form",
+      "label": "Graph of the circuit",
+      "brief": "Nodes, branches, loops, and what is connected once switches close.",
+      "detail": "A closed switch merges two nodes; an open switch deletes a branch. Whether the state equations can be written down, and how many switch states there are, can both be read from the graph."
+    },
+    {
+      "id": "f_param",
+      "layer": "form",
+      "label": "Parameters in the characteristic polynomial",
+      "brief": "Component values vary within a range, and the characteristic roots move with them.",
+      "detail": "One component value often enters several coefficients at once, so the coefficients cannot vary independently, and checking only the four corners is not enough."
+    },
+    {
+      "id": "f_pde",
+      "layer": "form",
+      "label": "PDEs of devices and fields",
+      "brief": "Flow, magnetization, charge carriers, discharge.",
+      "detail": "Empirical fitting stands between the microscopic equations and the macroscopic formulas used in engineering. The error comes mainly from the fitted constants and the material data."
+    },
+    {
+      "id": "f_cert",
+      "layer": "form",
+      "label": "Stability-test inequalities",
+      "brief": "Find a storage function or a range, then check the inequalities one by one.",
+      "detail": "The solution can be found by floating-point optimization; checking it only requires substituting the result back in. Not finding one does not mean the system is unstable."
+    },
+    {
+      "id": "e_limit",
+      "layer": "eng",
+      "label": "Are limits held in the long run?",
+      "status": "partial",
+      "brief": "Under any operating condition, do current and voltage always stay within their limits?",
+      "detail": "With a linear circuit, damping and a margin, checking finitely many periods is enough. For loops with a limiter in which the deviation does not decay while the limiter is active, there is not yet a method that always works."
+    },
+    {
+      "id": "e_settle",
+      "layer": "eng",
+      "label": "How long must a simulation run?",
+      "status": "partial",
+      "brief": "After how many periods has the steady state really been reached?",
+      "detail": "For a linear circuit it can be computed from the decay rate. For circuits with diodes, convergence is known, but in general the number of periods needed cannot be given."
+    },
+    {
+      "id": "e_recover",
+      "layer": "eng",
+      "label": "Recovery after a large disturbance",
+      "status": "open",
+      "brief": "Can a loop that is small-signal stable come back after it hits its limiter?",
+      "detail": "The linear margins by themselves give no guarantee. Frequency-response conditions such as the circle criterion are sufficient but conservative."
+    },
+    {
+      "id": "e_switchstab",
+      "layer": "eng",
+      "label": "Stability under mode switching",
+      "status": "partial",
+      "brief": "Switching among several parameter sets or several modes.",
+      "detail": "With a margin, the worst decay rate can be bracketed from above and below to any precision."
+    },
+    {
+      "id": "e_tol",
+      "layer": "eng",
+      "label": "Which points a tolerance check needs",
+      "status": "partial",
+      "brief": "Is checking only the four corners enough?",
+      "detail": "In a DC network with only positive resistors and independent sources, the worst-case currents and voltages are at corners. With resonance or delay, or when stability is the question, the interior of the range must be scanned."
+    },
+    {
+      "id": "e_steady",
+      "layer": "eng",
+      "label": "Is the periodic steady state unique?",
+      "status": "partial",
+      "brief": "If the simulation starts from another state, can the result be different?",
+      "detail": "A simulation converges to one waveform, but another initial state might lead to a different one. General theorems cover circuits in which every storage element sees a loss; with ideal diodes and loss in only some elements, conditions that are easy to check are missing."
+    },
+    {
+      "id": "e_pll",
+      "layer": "eng",
+      "label": "Can the PLL relock?",
+      "status": "partial",
+      "brief": "Will it slip cycles after a phase jump?",
+      "detail": "The simplified model with two state variables can be computed fully; once the current loop, current limiting and grid impedance are attached, there is no general result."
+    },
+    {
+      "id": "e_parallel",
+      "layer": "eng",
+      "label": "Stability of paralleled converters",
+      "status": "partial",
+      "brief": "One unit is stable. Are several units still stable?",
+      "detail": "When the units are identical, two checks are needed: one unit connected to N times the grid impedance, and one unit connected directly to an ideal voltage source. The second checks the circulating current between units."
+    },
+    {
+      "id": "e_resync",
+      "layer": "eng",
+      "label": "Resynchronization after current limiting",
+      "status": "open",
+      "brief": "Several grid-forming converters after a fault is cleared.",
+      "detail": "Current limiting changes the synchronization mechanism, entry into and exit from the limiter are decided by the waveform, and the units affect each other through a network with resistance."
+    },
+    {
+      "id": "e_workpoint",
+      "layer": "eng",
+      "label": "Does an operating point exist?",
+      "status": "partial",
+      "brief": "Low-voltage networks with constant-power loads.",
+      "detail": "A single operating condition can be computed directly; what is missing is a checkable condition that a whole family of loads all have solutions. For DC networks this is solved."
+    },
+    {
+      "id": "e_ripple",
+      "layer": "eng",
+      "label": "Ripple and mean switching frequency",
+      "status": "open",
+      "brief": "Long-run averages under hysteresis, sliding-mode and peak-current control.",
+      "detail": "There is no general result on whether the averages exist, whether they depend on the initial state, or whether they can be computed to a given precision."
+    },
+    {
+      "id": "e_harm",
+      "layer": "eng",
+      "label": "Harmonics and pulse patterns",
+      "status": "solved",
+      "brief": "How to choose the switching angles.",
+      "detail": "Solve each case offline, then choose. The specification is a harmonic limit; the harmonics need not be exactly zero."
+    },
+    {
+      "id": "e_mpc",
+      "layer": "eng",
+      "label": "Can predictive control run in time?",
+      "status": "partial",
+      "brief": "How long does the worst sample take to compute?",
+      "detail": "The average is fast; what is missing is an upper limit for the worst case."
+    },
+    {
+      "id": "e_topo",
+      "layer": "eng",
+      "label": "Which topologies exist?",
+      "status": "solved",
+      "brief": "How many circuits can be built from a given number of components?",
+      "detail": "With few components they can be enumerated, and ready-made algorithms exist for graph isomorphism."
+    },
+    {
+      "id": "e_measure",
+      "layer": "eng",
+      "label": "Excitation for loop measurement",
+      "status": "solved",
+      "brief": "How to keep the peak of a multisine signal low.",
+      "detail": "Existing formulas plus numerical optimization are already sufficient."
+    },
+    {
+      "id": "e_core",
+      "layer": "eng",
+      "label": "Core and winding loss",
+      "status": "notmath",
+      "brief": "Where do the exponents in the loss formulas come from?",
+      "detail": "The error lies in empirical fitting and material data; proofs do not help."
+    },
+    {
+      "id": "e_life",
+      "layer": "eng",
+      "label": "Device and insulation lifetime",
+      "status": "notmath",
+      "brief": "The coefficients of lifetime models.",
+      "detail": "The coefficients are set by accelerated aging tests."
+    },
+    {
+      "id": "e_thermal",
+      "layer": "eng",
+      "label": "Cooling and temperature rise",
+      "status": "notmath",
+      "brief": "Where do simulation and measurement differ?",
+      "detail": "The main errors come from the fitted constants of the turbulence model, the thermal contact resistance and the fan curve."
+    }
+  ],
+  "links": [
+    {
+      "from": "s_ns",
+      "to": "f_pde",
+      "kind": "same",
+      "verdict": "broken",
+      "why": "The equations are the same, but the question is whether solutions have singularities; simulation solves averaged equations with an empirical model added, and no derivation connects the two."
+    },
+    {
+      "from": "f_pde",
+      "to": "e_thermal",
+      "kind": "empirical",
+      "verdict": "broken",
+      "why": "The main error in predicting temperature rise comes from the fitted constants of the turbulence model, the thermal contact resistance and the fan curve, and is improved by measurement."
+    },
+    {
+      "from": "f_lcp",
+      "to": "e_steady",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The current and reverse voltage of an ideal diode are both nonnegative and their product is zero. After subtracting two waveforms this part releases no energy, so whether the periodic steady state is unique depends on whether the remaining resistors can see all the motion."
+    },
+    {
+      "from": "f_param",
+      "to": "e_tol",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Component values affect stability through the coefficients of the characteristic polynomial. When the coefficients are independent, checking four corners is enough. In a circuit several coefficients share one component, so the worst case may lie inside the interval, and there is no general answer on when it is at a corner."
+    }
+  ]
+}

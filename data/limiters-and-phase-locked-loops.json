@@ -1,0 +1,409 @@
+{
+  "nodes": [
+    {
+      "id": "d3_lure",
+      "layer": "math",
+      "label": "Absolute stability problem",
+      "year": "1940s",
+      "status": "open",
+      "brief": "A loop contains a nonlinear element of which only the class is known. When is it certain to be stable?",
+      "detail": "Lur'e and others posed this when studying regulating systems: a linear loop contains one nonlinear element in series, and only the range of its output-to-input ratio is known. The closed loop is required to converge from any initial state whichever element it is. The circle criterion, the Popov criterion and multipliers with memory are all sufficient conditions; for the general case there is still no condition that is both necessary and sufficient and also tractable. The limiter in a controller belongs to this class. Sufficient conditions are enough for engineering, so there is no need to wait for a complete solution.",
+      "refs": [
+        {
+          "text": "Carrasco et al., discrete multipliers",
+          "url": "https://arxiv.org/abs/1812.02397"
+        }
+      ]
+    },
+    {
+      "id": "d3_aizerman",
+      "layer": "math",
+      "label": "Aizerman conjecture",
+      "year": "1949",
+      "status": "refuted",
+      "brief": "If every fixed gain is stable, replacing it by a nonlinear element is stable too.",
+      "detail": "The output-to-input ratio of a nonlinear element always lies between two numbers. Replace the element by each fixed gain in this range, check one by one, and if all are stable, conclude that the closed loop is stable. With two state variables this is essentially true, once the special case of trajectories running off to infinity is excluded; from three on there are counterexamples. For a loop with a limiter this is exactly what is done by default when only the linear margins are looked at. That it was disproved shows that fixed-gain checks do not cover a gain that changes from sample to sample.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Aizerman%27s_conjecture"
+        },
+        {
+          "text": "Kuznetsov et al. 2018",
+          "url": "https://jyx.jyu.fi/bitstreams/d22d9b3f-d167-4acf-bf69-c1f3ece0cb0a/download"
+        }
+      ]
+    },
+    {
+      "id": "d3_kalman",
+      "layer": "math",
+      "label": "Kalman conjecture",
+      "year": "1957",
+      "status": "refuted",
+      "brief": "Even with the stricter condition on the range of slopes, a linear check is still not enough.",
+      "detail": "Kalman tightened Aizerman's condition by looking at the slope of the characteristic instead. In continuous time it holds up to three state variables, and from four on there are counterexamples. In discrete time there are counterexamples already with two state variables, with an ordinary limiter as the nonlinear element.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Kalman%27s_conjecture"
+        },
+        {
+          "text": "Kuznetsov et al. 2018",
+          "url": "https://jyx.jyu.fi/bitstreams/d22d9b3f-d167-4acf-bf69-c1f3ece0cb0a/download"
+        }
+      ]
+    },
+    {
+      "id": "d3_my",
+      "layer": "math",
+      "label": "Markus–Yamabe conjecture",
+      "year": "1960",
+      "status": "refuted",
+      "brief": "If the linearization is stable at every point, the whole system converges.",
+      "detail": "If a differential equation has only one equilibrium and its linearization is stable at every point, does it converge from every initial state? With two state variables this was proved in the 1990s. From three on it fails: the counterexample is a polynomial system whose three eigenvalues equal minus one everywhere, yet one waveform diverges. Using the planar case for a circuit requires the condition on the whole plane; a constant-power load at low voltage and a PLL at phase errors beyond 90° do not satisfy it.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Markus%E2%80%93Yamabe_conjecture"
+        }
+      ]
+    },
+    {
+      "id": "d3_carrasco",
+      "layer": "math",
+      "label": "Carrasco conjecture",
+      "year": "c. 2015",
+      "status": "claimed",
+      "brief": "If the strongest frequency-domain test fails, then some element is certain to destabilize the loop.",
+      "detail": "If all multipliers with memory fail, is there always an element with slope between 0 and 1 that makes the closed loop unstable? In July 2026 it was claimed that the discrete-time version is false, not peer reviewed; the continuous-time version is still treated as open. The conjecture is about a whole class of elements, and the destabilizing element that is constructed is a special piecewise-linear curve, not a limiter. Whether it holds or not therefore does not answer how much margin a limiter needs.",
+      "refs": [
+        {
+          "text": "Su et al.",
+          "url": "https://arxiv.org/abs/2112.07456"
+        },
+        {
+          "text": "Seiler–Carrasco",
+          "url": "https://arxiv.org/abs/2009.02468"
+        },
+        {
+          "text": "Kharitenko",
+          "url": "https://arxiv.org/abs/2607.23599"
+        }
+      ]
+    },
+    {
+      "id": "d3_satlin",
+      "layer": "math",
+      "label": "Deciding stability of saturated linear systems",
+      "year": "2001",
+      "status": "open",
+      "brief": "For a linear system that is limited at every step, can global stability be decided?",
+      "detail": "It is proved that there is no general algorithm when the number of state variables is unrestricted; for a fixed number it is still not known. Existing results mostly concern the case where every state is limited, which is not the same class as a circuit, where only one or two controller variables are limited. For one given system, both answers, global convergence and the existence of some kind of oscillation, can be confirmed in finitely many steps. The remaining difficulty seems to lie only at critical parameters; besides, the amount of computation is not bounded.",
+      "refs": [
+        {
+          "text": "Blondel et al. 2001",
+          "url": "https://www.mit.edu/~jnt/Papers/J085-01-vb-satur.pdf"
+        },
+        {
+          "text": "Hu–Lin 2001",
+          "url": "https://portal.mardi4nfdi.de/wiki/Item:Q4540156"
+        }
+      ]
+    },
+    {
+      "id": "d3_twozone",
+      "layer": "math",
+      "label": "Limit cycles of two-zone planar systems",
+      "year": "1991",
+      "status": "open",
+      "brief": "The plane is split into two zones, each linear. How many oscillations can there be at most?",
+      "detail": "A straight line splits the plane into two halves, each with its own linear system. What is the largest number of isolated closed trajectories? Examples with three have been found, and the upper bound has been proved down to eight. In the known examples one zone diverges by itself. A circuit with losses has an extra condition: when both zones are lossy and the system is continuous across the boundary, an area argument shows that there is no oscillation. Actual hysteresis control has two thresholds and is not covered by this count.",
+      "refs": [
+        {
+          "text": "Carmona et al. 2022",
+          "url": "https://arxiv.org/abs/2210.12125"
+        },
+        {
+          "text": "Llibre–Novaes–Teixeira",
+          "url": "https://arxiv.org/pdf/1205.4211"
+        }
+      ]
+    },
+    {
+      "id": "d3_hilbert16",
+      "layer": "math",
+      "label": "Hilbert's 16th problem",
+      "year": "1900",
+      "status": "claimed",
+      "brief": "How many limit cycles can a planar polynomial system have at most?",
+      "detail": "For planar systems whose right-hand side is a polynomial of given degree, is there an upper bound on the number of limit cycles that depends only on the degree? Even the quadratic case is unsolved; that a single system has finitely many is a result from the early 1990s. In 2026 it was claimed that a uniform upper bound had been proved, not peer reviewed. Limiters and sines in circuits are not polynomials, and engineering asks whether one given system oscillates, so this is only an analogy.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Hilbert%27s_sixteenth_problem"
+        },
+        {
+          "text": "List of claims",
+          "url": "https://github.com/openai/math/blob/main/CONTENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "d3_gardner",
+      "layer": "math",
+      "label": "Gardner problem",
+      "year": "1979",
+      "status": "open",
+      "brief": "How to define and compute the frequency offset at which a PLL locks without slipping a single cycle.",
+      "detail": "Gardner's book distinguishes three frequency ranges: how far the loop can track once locked, how far it can pull back after losing lock, and how far it can lock without slipping a cycle. It points out that the third has no rigorous definition. The definition was supplied later. Second-order loops with a piecewise-linear phase detector have an exact solution; higher orders have only numerical results or estimates. The variable here is the frequency offset, while converters face voltage sags and phase jumps, so its formulas are not used in engineering.",
+      "refs": [
+        {
+          "text": "Leonov et al. 2015",
+          "url": "https://arxiv.org/abs/1505.04262"
+        },
+        {
+          "text": "Kuznetsov et al.",
+          "url": "https://arxiv.org/abs/2112.01604"
+        }
+      ]
+    },
+    {
+      "id": "d3_egan",
+      "layer": "math",
+      "label": "Egan conjecture",
+      "year": "1981",
+      "status": "refuted",
+      "brief": "If a locked loop can track every offset, then it can also pull back from every offset after losing lock.",
+      "detail": "For a PLL with an integrator: if it can track any frequency offset once locked, can it also pull back from any frequency offset after losing lock? For second order this is true and is proved with an energy function that never increases; for third order it was disproved in 2021. Adding one filter stage to a PLL makes it third order. Even if true it would not be enough, because it does not say how long it takes or how many cycles are slipped.",
+      "refs": [
+        {
+          "text": "Kuznetsov et al. 2021",
+          "url": "https://jyx.jyu.fi/bitstreams/dadf57a7-6906-4332-a118-3e9ff4c6bb13/download"
+        }
+      ]
+    },
+    {
+      "id": "d3_onebeat",
+      "layer": "thm",
+      "label": "Frequency-domain test with memory",
+      "year": "since 1968",
+      "status": "proved",
+      "brief": "An inequality that the limiter satisfies, checked in the frequency domain.",
+      "detail": "Take the part cut off by the limiter and multiply it by this sample's output minus a fraction of another sample's output: the product is never negative. Summing over time and converting to frequency gives a sufficient condition. Without memory it is the circle criterion; with a few samples of memory it is a Zames–Falb multiplier. Memory often allows a much larger gain than the circle criterion. The test with memory holds only for constant references.",
+      "refs": [
+        {
+          "text": "Carrasco et al., discrete multipliers",
+          "url": "https://arxiv.org/abs/1812.02397"
+        }
+      ]
+    },
+    {
+      "id": "d3_popov",
+      "layer": "thm",
+      "label": "Popov criterion",
+      "year": "1960s",
+      "status": "proved",
+      "brief": "A continuous-time frequency-domain test that adds an area term to the stored energy.",
+      "detail": "Besides the quadratic stored energy, add the area under the limiter characteristic; this gives a frequency-domain condition wider than the circle criterion. For two stable poles in series with one limiter, it shows convergence for any gain. The same circuit can oscillate once it is sampled, so that oscillation comes from the sampling. Like the circle criterion it is only a sufficient condition: failing it does not mean the loop oscillates. The part with memory holds only for constant references."
+    },
+    {
+      "id": "d3_pllenergy",
+      "layer": "thm",
+      "label": "Energy of the second-order PLL",
+      "status": "proved",
+      "brief": "The energy never increases, so a pure phase jump causes no cycle slip.",
+      "detail": "With the integrator deviation in place of the frequency deviation, the derivative of the energy w²/2 + 1 − cos e is minus a squared sine, so it does not increase at any phase. On an ideal grid with no integrator deviation, phase jumps within 180° cause no cycle slip; and after losing lock the loop always relocks. This assumes constant grid frequency and magnitude, no filter and no grid impedance. When the voltage drop does not vary with frequency the result can still be extended, with a smaller guaranteed range."
+    },
+    {
+      "id": "d3_planar",
+      "layer": "thm",
+      "label": "Guarantee from one loop in the plane",
+      "status": "proved",
+      "brief": "Follow one loop under the worst voltage; if it comes back further inside, there is a guarantee.",
+      "detail": "With two state variables, no sampling, and disturbances limited only in magnitude, choose at each point the disturbance that pushes the trajectory outward the most. If one loop returns inside its starting point, this is a guarantee for all disturbance waveforms. This is a classical phase-plane argument. The method does not work with more than two state variables."
+    },
+    {
+      "id": "d3_a_phase",
+      "layer": "act",
+      "label": "Check the phase of 1+L",
+      "brief": "Use one sample of memory for constant references and the circle criterion for AC references.",
+      "detail": "Go once around the loop from the limiter output back to its input to find the loop gain L, including anti-windup and computation delay. First confirm stability with the loop opened at the limiter. For a constant reference, check whether the phase of 1+L lies within the allowed range at each frequency, and check separately near DC; for an AC reference use only the circle criterion. If the test fails, try several periods by the hand-calculation method to see whether there is an oscillation that rides on the limits; if none is found, draw no conclusion."
+    },
+    {
+      "id": "d3_a_sag",
+      "layer": "act",
+      "label": "Manage the integrator during a sag",
+      "brief": "Compute the drift from the depth and duration of the sag and compare it with the cycle-slip boundary.",
+      "detail": "During a voltage sag the PLL sees only the voltage drop on the grid reactance; the integrator drifts linearly in time and the phase drifts quadratically. With a voltage drop of 0.2 and a bandwidth of 20 Hz, a sag to zero longer than about 24 ms causes a cycle slip. Reducing the active current during the sag, or stopping the integrator, directly reduces the drift. In weak grids, include the term in which the voltage drop varies with frequency; in an extremely weak grid, ignoring it overstates the allowed jump by more than a factor of two."
+    },
+    {
+      "id": "d3_a_gate",
+      "layer": "act",
+      "label": "Give phase-jump thresholds a basis",
+      "brief": "Derive the protection setting from the cycle-slip boundary and the current limit.",
+      "detail": "In the 2021 Odessa disturbance, 389 MW of solar generation was attributed to PLL loss of synchronism. It was in fact one manufacturer's protection acting on a phase-jump threshold. Thresholds set at small angles such as 10° are far from the cycle-slip boundary on an ideal grid. The setting should be derived from both the cycle-slip boundary and the current caused by the jump, and the standard should give a limit. For extremely weak grids, reduce it further according to the actual short-circuit ratio.",
+      "refs": [
+        {
+          "text": "NERC report",
+          "url": "https://www.nerc.com/pa/rrm/ea/Documents/Odessa_Disturbance_Report.pdf"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "d3_lure",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "A limiter is an element whose output-to-input ratio lies between 0 and 1, so a loop with a limiter is word for word an instance of the absolute stability problem. Design needs only sufficient conditions and does not wait for a necessary and sufficient one."
+    },
+    {
+      "from": "d3_aizerman",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "broken",
+      "why": "Replacing the limiter by each fixed gain and checking is exactly what it does. The conjecture has been disproved: passing the check does not guarantee that the loop with a limiter converges."
+    },
+    {
+      "from": "d3_kalman",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "broken",
+      "why": "The slope of a limiter lies between 0 and 1, so its condition is met. In discrete time, two state variables and an ordinary limiter are already enough for a counterexample."
+    },
+    {
+      "from": "d3_my",
+      "to": "f_pll",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "The second-order PLL is a planar system, but beyond a phase error of 90° the local linearization is unstable. The assumption of the planar theorem is not met, so it cannot be used."
+    },
+    {
+      "from": "d3_my",
+      "to": "f_sat",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "A limiter makes the equations nonsmooth, so a piecewise-linear version is needed; with three state variables the statement itself no longer holds."
+    },
+    {
+      "from": "d3_carrasco",
+      "to": "f_cert",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "It asks whether the frequency-domain test is already the best possible. The destabilizing element is constructed specifically for the plant and is not a limiter, so it does not change the margin of a loop with a limiter."
+    },
+    {
+      "from": "d3_satlin",
+      "to": "f_sat",
+      "kind": "ideal",
+      "verdict": "unused",
+      "why": "The existing undecidability result needs every state to be limited and an unrestricted number of state variables. Circuits limit only one or two controller variables, and a given design can keep a margin."
+    },
+    {
+      "from": "d3_twozone",
+      "to": "f_sat",
+      "kind": "ideal",
+      "verdict": "unused",
+      "why": "A planar system split into two zones by a straight line is a simplification of limiter or switch action. Circuits are lossy in every zone, so an area argument already excludes many oscillations; and hysteresis has two thresholds."
+    },
+    {
+      "from": "d3_hilbert16",
+      "to": "f_pll",
+      "kind": "analogy",
+      "verdict": "unused",
+      "why": "Both ask how many sustained oscillations a planar system has, but the sine in a PLL is not a polynomial, and what is wanted is the answer for one given system, not the maximum over a family."
+    },
+    {
+      "from": "d3_gardner",
+      "to": "f_pll",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "The classical PLL equations are the same, but the variable is the frequency offset. Converters face sags and phase jumps, for which the cycle-slip boundary in the phase plane is used directly."
+    },
+    {
+      "from": "d3_egan",
+      "to": "f_pll",
+      "kind": "same",
+      "verdict": "broken",
+      "why": "It holds for second order, but with one filter stage the loop is third order, where it has been disproved. Even if it held, it would say only that the loop eventually pulls back, not how long it takes or how many cycles are slipped."
+    },
+    {
+      "from": "d3_onebeat",
+      "to": "f_cert",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It follows directly from the inequality the limiter satisfies and can be checked by drawing one frequency plot. It assumes stability with the loop opened at the limiter and a constant reference."
+    },
+    {
+      "from": "d3_onebeat",
+      "to": "e_recover",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "With one limiter and a constant reference, passing the test guarantees recovery from any initial state."
+    },
+    {
+      "from": "d3_popov",
+      "to": "f_cert",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The same kind of test in continuous time. It is sufficient only, and it does not carry over unchanged to a sampled loop."
+    },
+    {
+      "from": "f_sat",
+      "to": "e_recover",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Sufficient conditions exist for a constant reference, with a gap between what they guarantee and where oscillation is observed. When the reference is AC, or the two axes are limited jointly, there is no adequate condition."
+    },
+    {
+      "from": "d3_pllenergy",
+      "to": "f_pll",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The energy never increases along these equations. This directly gives a set of initial states without cycle slip, and also shows that a second-order loop always relocks after losing lock."
+    },
+    {
+      "from": "d3_pllenergy",
+      "to": "e_pll",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "On an ideal grid with no integrator deviation, the loop locks back after any phase jump within 180°. In weak grids the guaranteed range becomes clearly smaller."
+    },
+    {
+      "from": "d3_planar",
+      "to": "e_pll",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It gives the initial phases without cycle slip for any voltage waveform within a magnitude range. It applies only to two state variables."
+    },
+    {
+      "from": "f_pll",
+      "to": "e_pll",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "With the current loop, current limiting and grid transients attached there are more than two state variables. The planar method fails, and one can only simulate case by case or look for conservative estimates."
+    },
+    {
+      "from": "e_recover",
+      "to": "d3_a_phase",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It turns the guarantee of recovery into a check of the phase of 1+L, which is less conservative than the circle criterion."
+    },
+    {
+      "from": "e_pll",
+      "to": "d3_a_sag",
+      "kind": "empirical",
+      "verdict": "works",
+      "why": "Cycle slips come mainly from integrator drift during the sag. The drift can be computed from the voltage drop and the sag duration, then compared with the cycle-slip boundary."
+    },
+    {
+      "from": "e_pll",
+      "to": "d3_a_gate",
+      "kind": "empirical",
+      "verdict": "works",
+      "why": "Derive the threshold from the cycle-slip boundary instead of picking an angle at will, so that protection does not trip units while the PLL can in fact stay locked."
+    }
+  ]
+}

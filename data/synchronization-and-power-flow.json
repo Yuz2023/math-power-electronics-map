@@ -1,0 +1,512 @@
+{
+  "nodes": [
+    {
+      "id": "d4_kuramoto",
+      "layer": "math",
+      "label": "Exact Kuramoto synchronization condition",
+      "year": 1975,
+      "status": "open",
+      "brief": "Given a network and the injection at each node, can one formula say whether a synchronous steady state exists, without solving equations?",
+      "detail": "The steady-state equations are pᵢ = ΣKᵢⱼ sin(δᵢ−δⱼ). On trees the condition is exact: the power each line has to carry must not exceed its capacity. With loops, the angle differences around each loop must add up to an integer multiple of 360°, and there is no general formula for \"a sum of arcsines equals a full turn\". For a three-node unit ring sending from node 1 to node 3, the true limit is 1.760; the DC power-flow criterion gives 1.5 and the proved sufficient condition gives 1.375.",
+      "refs": [
+        {
+          "text": "Dörfler–Chertkov–Bullo 2013",
+          "url": "https://arxiv.org/abs/1208.0045"
+        },
+        {
+          "text": "Jafarpour–Bullo 2019",
+          "url": "https://arxiv.org/abs/1711.03711"
+        }
+      ]
+    },
+    {
+      "id": "d4_const",
+      "layer": "math",
+      "label": "Synchronization criterion with a constant",
+      "year": 2013,
+      "status": "open",
+      "brief": "Multiply the angle differences from DC power flow by a fixed discount close to 1, and an AC synchronous steady state is guaranteed.",
+      "detail": "The original criterion, \"line angle differences from DC power flow do not exceed sin γ\", has counterexamples on rings with five or more nodes. Its authors conjectured that with some constant close to 1 it holds for general networks; we found neither a proof nor a disproof. The proved discount available today varies with the network, and on IEEE systems the whole criterion reaches 29% to 74% of the true boundary. If true, it would be a real simplification, but normal operating points are far from the boundary anyway, so the gain is small.",
+      "refs": [
+        {
+          "text": "Dörfler–Chertkov–Bullo 2013",
+          "url": "https://arxiv.org/abs/1208.0045"
+        }
+      ]
+    },
+    {
+      "id": "d4_bb",
+      "layer": "math",
+      "label": "Number of real power-flow solutions",
+      "year": 1982,
+      "status": "open",
+      "brief": "For the lossless power-flow equations of n nodes, can the number of real solutions reach the upper bound for complex solutions?",
+      "detail": "Setting x = cos δ, y = sin δ gives a system of polynomial equations with at most C(2n−2, n−1) complex solutions. With two and three nodes the real solutions can reach 2 and 6. With four nodes the bound is 20, at most 16 are known, and \"at most 16\" is still a conjecture. For a three-node ring, by hand: as the power sent increases, the number of real solutions is 6, 4, 2, 0, and only one of them is ever stable.",
+      "refs": [
+        {
+          "text": "Molzahn et al. 2016",
+          "url": "https://ar5iv.labs.arxiv.org/html/1603.05908"
+        }
+      ]
+    },
+    {
+      "id": "d4_planar",
+      "layer": "math",
+      "label": "Bounded number of steady states on planar networks",
+      "year": 2016,
+      "status": "refuted",
+      "brief": "Does the number of stable steady states on a planar network have a finite upper bound that depends only on the number and length of its loops?",
+      "detail": "Posed in 2016 and disproved in 2022: some planar networks have infinitely many inequivalent stable steady states. Nothing changes when angle differences are restricted to within 90°: on a lossless network each set of winding numbers then corresponds to at most one steady state, and there is a group-by-group search algorithm guaranteed to find them all. Engineering operating limits fall exactly in this tractable range.",
+      "refs": [
+        {
+          "text": "Sclosa 2022",
+          "url": "https://ar5iv.labs.arxiv.org/html/2207.08182"
+        }
+      ]
+    },
+    {
+      "id": "d4_energy",
+      "layer": "math",
+      "label": "Energy function for lossy networks",
+      "year": "1970s–80s",
+      "status": "refuted",
+      "brief": "For a multimachine system with resistance, is there a general energy function for judging stability?",
+      "detail": "Without losses the power is the gradient of a potential energy, and the energy only decreases along the motion. With a conductance G the difference of the cross partial derivatives is −2G sin δ₁₂, which is not zero, so no such potential energy exists. Chiang 1989 goes further: multimachine systems with losses have no general energy function; when the losses are small, one exists within a limited range (abstract only). The resistance-to-reactance ratio of low-voltage lines is 1 to 2, which does not count as small losses.",
+      "refs": [
+        {
+          "text": "Chiang 1989",
+          "url": "https://scilit.com/publications/689d700a45efb0f272e97d7fef0f586c"
+        }
+      ]
+    },
+    {
+      "id": "d4_muc",
+      "layer": "math",
+      "label": "Critical connectivity for global synchronization",
+      "year": 2012,
+      "status": "open",
+      "brief": "To what fraction of the other nodes must each node be connected to guarantee synchronization from almost any initial phases?",
+      "detail": "This assumes equal natural frequencies, no load and lossless lines. The peer-reviewed upper bound is 0.75; in 2026 it was claimed that the true value lies between 0.6929 and 0.717. For a network of 300 nodes at 0.68, each node must connect to 204 lines; actual high-voltage grids average 2 to 3.7, and many end nodes have only one. The threshold lies outside the engineering range.",
+      "refs": [
+        {
+          "text": "Abdalla et al.",
+          "url": "https://arxiv.org/abs/2210.12788"
+        },
+        {
+          "text": "Pagani–Aiello",
+          "url": "https://arxiv.org/abs/1105.3338"
+        }
+      ]
+    },
+    {
+      "id": "d4_rand3",
+      "layer": "math",
+      "label": "Random 3-regular networks synchronize globally",
+      "year": 2022,
+      "status": "open",
+      "brief": "Does a random network in which each node has exactly three lines almost always synchronize globally?",
+      "detail": "The number of lines is close to that of actual grids, whereas existing proof methods only reach down to several hundred lines per node. But grids are not randomly connected, nor do they satisfy equal natural frequencies, no load, no loss and constant voltage. The two facts about sparse networks that are really useful were proved long ago: trees synchronize from almost any initial phases, and rings of five or more nodes can settle in a circulating state.",
+      "refs": [
+        {
+          "text": "Abdalla et al.",
+          "url": "https://arxiv.org/abs/2210.12788"
+        }
+      ]
+    },
+    {
+      "id": "d4_acpf",
+      "layer": "math",
+      "label": "Solvability condition for lossy AC power flow",
+      "year": "c. 2016",
+      "status": "open",
+      "brief": "A necessary and sufficient condition for power flow to have a solution with AC, resistance, meshed networks and coupled active and reactive power.",
+      "detail": "For DC resistive networks this is solved. For AC, looking only at reactive power and ignoring resistance, there is a tight sufficient condition: the stress index is less than 1. In the model that puts the coupling of active and reactive power back, the authors' own example collapses at 0.75. For a single operating condition numerical power flow gives the answer, so engineering does not wait for a necessary and sufficient formula; what is missing is a guarantee that solutions exist whenever the load is anywhere in a range.",
+      "refs": [
+        {
+          "text": "Simpson-Porco et al. 2016",
+          "url": "https://www.control.utoronto.ca/~jwsimpson/papers/2014c.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d4_tree",
+      "layer": "thm",
+      "label": "Synchronization condition on trees",
+      "year": 2013,
+      "status": "proved",
+      "brief": "Without loops, if the power each line must carry does not exceed its capacity, there is exactly one stable steady state.",
+      "detail": "Cut one line and add up the equations on one side; the internal terms cancel in pairs, leaving fₑ = Kₑ sin θₑ. A tree has no loops, so solving the angles line by line and adding them up causes no contradiction, and the condition is both sufficient and necessary. There are 2ⁿ⁻¹ steady states in total. If any line exceeds 90°, shifting one side of it as a whole goes downhill in potential energy, so only the state with all angle differences below 90° is stable.",
+      "refs": [
+        {
+          "text": "Simpson-Porco et al. 2013",
+          "url": "https://arxiv.org/abs/1206.5033"
+        }
+      ]
+    },
+    {
+      "id": "d4_jb",
+      "layer": "thm",
+      "label": "Sufficient condition on any network",
+      "year": 2019,
+      "status": "proved",
+      "brief": "Solve one set of linear equations and apply a discount computed from the network structure; this guarantees a synchronous steady state.",
+      "detail": "The discount is g(x) = (y + sin y)/2 − x(y − sin y)/2, y = arccos((x−1)/(x+1)), with x computed from the network structure; on trees x = 1 and g = 1. For the three-node ring x = 4/3 and g = 0.917. On IEEE systems with 9 to 2383 nodes it reaches 29% to 74% of the true boundary, and the normal operating point of most systems lies within the guaranteed range.",
+      "refs": [
+        {
+          "text": "Jafarpour–Bullo 2019",
+          "url": "https://arxiv.org/abs/1711.03711"
+        }
+      ]
+    },
+    {
+      "id": "d4_wind",
+      "layer": "thm",
+      "label": "At most one steady state per circulating pattern",
+      "year": 2022,
+      "status": "proved",
+      "brief": "Without losses and with limited angle differences, the winding numbers fix the steady state, and all steady states can be found one by one.",
+      "detail": "Adding up the angle differences around each loop must give an integer multiple of 360°; this integer is the winding number. When the flow is monotone in the angle difference, each set of numbers corresponds to at most one solution, and there is a complete search algorithm. With resistance, there is literature on the correspondence, but we did not confirm whether there is still at most one. For variable voltage together with current limiting, we found no one asking the question.",
+      "refs": [
+        {
+          "text": "Jafarpour et al. 2022",
+          "url": "https://ar5iv.labs.arxiv.org/html/1901.11189"
+        }
+      ]
+    },
+    {
+      "id": "d4_dccpl",
+      "layer": "thm",
+      "label": "DC constant-power loads: convex feasible set",
+      "year": 2020,
+      "status": "proved",
+      "brief": "In a DC resistive network the set of all feasible load combinations is convex, so checking the vertices is enough.",
+      "detail": "With one node it is the quadratic equation V² − EV + RP = 0; it has solutions when P ≤ E²/(4R), the larger root being stable and the smaller unstable. With several nodes the feasible set is still convex, so when the load range is a polytope and all vertices have solutions, every point has a solution (the last statement is a corollary). It also holds for two AC nodes: the condition E² − 2(RP+XQ) ≥ 2|Z||S| is convex in (P,Q). It does not hold for AC networks with more nodes.",
+      "refs": [
+        {
+          "text": "Jeeninga et al.",
+          "url": "https://arxiv.org/abs/2010.01076"
+        }
+      ]
+    },
+    {
+      "id": "d4_eac",
+      "layer": "thm",
+      "label": "Equal-area condition",
+      "status": "proved",
+      "brief": "If the energy gained during the fault is less than what can be absorbed before the stability boundary, the power angle does not cross it.",
+      "detail": "Mδ̈ + Dδ̇ = P₀ − Pₑ(δ), where Pₑ is a function of the power angle only and D ≥ 0. Take the kinetic energy plus ∫(Pₑ−P₀)dδ; after clearing it only decreases, so the area condition is sufficient, and exact without damping. In the example, with damping included, the time that can actually be withstood is 2.2 to 3.1 times what the condition gives. The proof breaks when the limiter has memory, when inner-loop transients enter, or when the equivalent damping is negative.",
+      "refs": [
+        {
+          "text": "He et al. 2024",
+          "url": "https://arxiv.org/html/2404.13376v4"
+        }
+      ]
+    },
+    {
+      "id": "d4_vor",
+      "layer": "thm",
+      "label": "Droop limit with line dynamics included",
+      "year": 2018,
+      "status": "proved",
+      "brief": "On short low-voltage lines, the usual model without line transients overstates the stability region.",
+      "detail": "The third-order model that treats lines as algebraic equations gives too large a stability region; the shorter the line, the harder it is to be stable. A floating-point example (10 kVA, 380 V): with line transients, the upper limit of the droop coefficient is 1.1% to 2.4%; without them, 3% to more than 100%; the first-order model with angles only is always stable. Low-voltage microgrids run into this limit first, not into the question of whether a synchronous steady state exists.",
+      "refs": [
+        {
+          "text": "Vorobev et al. 2018",
+          "url": "https://arxiv.org/abs/1611.01761"
+        }
+      ]
+    },
+    {
+      "id": "d4_gz",
+      "layer": "thm",
+      "label": "Planar stability region is computable",
+      "year": 2024,
+      "status": "proved",
+      "brief": "With two state variables and a structure that survives small perturbations, the stability region can be computed to any precision.",
+      "detail": "The stability region can always be listed step by step from the inside. With local stability only, systems have been constructed whose stability region cannot be computed. In the plane with structural stability, it can be computed to any precision. Engineering failures usually show within finite time, so starting points not on the boundary can in principle be decided in finitely many steps. For three or more state variables what is missing is tractability: the number of cells grows exponentially with the number of state variables.",
+      "refs": [
+        {
+          "text": "Graça–Zhong 2024",
+          "url": "https://arxiv.org/abs/2305.14448"
+        }
+      ]
+    },
+    {
+      "id": "d4_special",
+      "layer": "thm",
+      "label": "Guarantees for special limiter designs",
+      "year": 2024,
+      "status": "proved",
+      "brief": "Design the current-limiting method first, then prove that the system comes back after a fault.",
+      "detail": "One method feeds the degree of saturation back to the inner and outer loops, with proportional scaling of the current. It gives parametric conditions for a single unit, several grid-connected units and several islanded units, ignoring inner-loop and line transients. Another keeps the phase angle during limiting and is equivalent to a fixed virtual impedance; its analysis covers one unit on an infinite bus, with several units only simulated. In 2026 a network energy function that includes current limiting was claimed, restricted to lossless, purely inductive networks.",
+      "refs": [
+        {
+          "text": "Desai et al. 2024",
+          "url": "https://arxiv.org/abs/2404.07682"
+        },
+        {
+          "text": "He et al. 2024",
+          "url": "https://arxiv.org/html/2404.13376v4"
+        },
+        {
+          "text": "Zhou–Gu 2026 preprint",
+          "url": "https://arxiv.org/abs/2609.36978"
+        }
+      ]
+    },
+    {
+      "id": "d4_swing",
+      "layer": "form",
+      "label": "Piecewise swing equation under current limiting",
+      "brief": "Whether each unit is limiting decides which set of equations applies; N units give 2ᴺ combinations.",
+      "detail": "Without limiting, P = VE sin δ/X. When limiting, the unit becomes a current source: with proportional scaling P = E·Imax·cos(δ/2), and with only the d axis kept P = E·Imax·cos δ. For X = 0.5, Imax = 1.2, P₀ = 0.7 the stability boundary moves from 159.5° to 108.6° and 54.3°. Which set of equations applies is decided by the waveform itself, and the sets do not share the same steady state."
+    },
+    {
+      "id": "d4_robust",
+      "layer": "form",
+      "label": "A solution for a whole family of loads",
+      "brief": "When the load can be anywhere in a polytope, does AC power flow always have a solution within the limits?",
+      "detail": "Given the admittance matrix (nonzero conductance), voltage and current limits and a load polytope S, either prove that every load has a solution or give a load in (1+ε)S that has none. With two nodes the feasible set is convex and checking the vertices is enough. With more nodes it is in general not convex and may even split into several pieces, so the vertices are not enough. There are methods that estimate from the inside, but no figures on how far they are from the true boundary.",
+      "refs": [
+        {
+          "text": "Lee et al.",
+          "url": "https://ar5iv.labs.arxiv.org/html/1803.00818"
+        }
+      ]
+    },
+    {
+      "id": "d4_loops",
+      "layer": "eng",
+      "label": "Can a ring settle in a circulating state?",
+      "status": "solved",
+      "brief": "After closing a ring or reclosing, can the system settle in a steady state where power circulates around the ring?",
+      "detail": "The angle difference of each segment is at most 2arcsin(z·Imax/2). With 10 kVA, 380 V parameters this is 0.57° to 3.0° per segment, so 120 to 630 segments in a closed chain are needed to make up 360° (an estimate, assuming voltages near rated). With few segments, each would need tens to more than a hundred times rated current, and current limiting would act first. Long rings in transmission grids are not covered here; before closing a ring, check the angle difference across the open point."
+    },
+    {
+      "id": "d4_a_droop",
+      "layer": "act",
+      "label": "Set droop gains from line dynamics",
+      "brief": "On short low-voltage lines, set the droop gains with a model that includes line transients, not with the first-order model.",
+      "detail": "In the 10 kVA, 380 V example the upper limit with line transients is 1.1% to 2.4%; ignoring line transients inflates it to 3% or even more than 100%. Choose the coupling inductance and the virtual impedance together with it. For the synchronous steady state of a radial network, check one more thing: the power each line must carry does not exceed ViVj/X, which under normal conditions is tens of times away from the boundary.",
+      "refs": [
+        {
+          "text": "Vorobev et al. 2018",
+          "url": "https://arxiv.org/abs/1611.01761"
+        }
+      ]
+    },
+    {
+      "id": "d4_a_vertex",
+      "layer": "act",
+      "label": "Check the load range at its vertices",
+      "brief": "For DC networks and two AC nodes, check only the vertices of the load range; for meshed AC networks, scan the interior finely.",
+      "detail": "For DC resistive networks, check each vertex of the polytope. For two AC nodes, substitute the vertices into E² − 2(RP+XQ) ≥ 2|Z||S|; with a lower voltage limit, put V² = Vmin² into the left-hand side of the quartic equation and check that it is not greater than zero. With more AC nodes the feasible set is in general not convex: solutions at all vertices do not guarantee solutions in between, so scan finely inside the range and keep a margin."
+    },
+    {
+      "id": "d4_a_limiter",
+      "layer": "act",
+      "label": "Specify a limiter that can be analyzed",
+      "brief": "Let a standard restrict current limiting to one class of methods, so that recovery after a fault can be checked.",
+      "detail": "Requirements to consider: the direction of the current changes continuously, the power varies monotonically with the power angle within a specified range, and leaving the limit involves no memory. Three things can be done now: state the limiting method and draw the power–angle curve under limiting; check again with the reactance converted for the full number of paralleled units; add \"has left current limiting\" to the pass criteria of the test, because a unit may still be stuck in limiting while power and frequency look normal. This is a suggestion and is not in any standard."
+    }
+  ],
+  "links": [
+    {
+      "from": "d4_kuramoto",
+      "to": "f_sine",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "The same equations. But engineering asks about one given network, for which numerical power flow gives the answer directly. A closed-form condition would only add a guarantee for a whole family of injections, and for that a conservative method already exists."
+    },
+    {
+      "from": "d4_const",
+      "to": "f_sine",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "If true, the proved discount would rise from 0.3–0.8 to close to 1. Normal operating points are far from the boundary anyway and the existing discount is already enough, so the gain is small."
+    },
+    {
+      "from": "d4_bb",
+      "to": "f_poly",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "With sines and cosines as unknowns, the power-flow equations are a polynomial system, so the problem is the same. Engineering cares whether there are other stable steady states within the limits; the total number does not change what is done."
+    },
+    {
+      "from": "d4_planar",
+      "to": "f_sine",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "The same equations; disproved. The disproof affects only the case of unrestricted angle differences; within 90° another theorem guarantees that all steady states can be found."
+    },
+    {
+      "from": "d4_energy",
+      "to": "d4_swing",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "Disproved: with resistance there is no general energy function. Under current limiting, even without losses the system switches among the combinations of limiting units, so the original energy criterion cannot be carried over directly."
+    },
+    {
+      "from": "d4_muc",
+      "to": "f_sine",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "It requires equal natural frequencies, no load, no loss and constant voltage, and the threshold is far above the number of lines in actual grids. No engineering question corresponds to it."
+    },
+    {
+      "from": "d4_rand3",
+      "to": "f_sine",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "The number of lines is similar to that of grids, but grids are not randomly connected, and a synchronism check is made before connection, so the initial phases are not arbitrary."
+    },
+    {
+      "from": "d4_acpf",
+      "to": "d4_robust",
+      "kind": "tool",
+      "verdict": "missing",
+      "why": "A necessary and sufficient formula for a single operating condition is not what engineering lacks; what is missing is the version for a whole family of loads. With several AC nodes the feasible set is in general not convex, and there is no method for the step from one point to a family."
+    },
+    {
+      "from": "d4_tree",
+      "to": "f_sine",
+      "kind": "same",
+      "verdict": "works",
+      "why": "A tree has no loop conditions, so the power on each line is fixed directly by the injections on both sides. The synchronization condition is exact, and the proof only needs to add up equations."
+    },
+    {
+      "from": "d4_jb",
+      "to": "f_sine",
+      "kind": "same",
+      "verdict": "works",
+      "why": "It gives a proved sufficient condition for any network: solve one set of linear equations, then apply a discount. It can guarantee that a whole family of injections all have a synchronous steady state."
+    },
+    {
+      "from": "d4_wind",
+      "to": "d4_loops",
+      "kind": "ideal",
+      "verdict": "works",
+      "why": "The winding numbers fix the steady state. With the estimate from current limiting added, only the one with number zero is reachable in a microgrid. The theorem itself requires no loss and constant voltage."
+    },
+    {
+      "from": "f_sine",
+      "to": "e_parallel",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "These equations apply only after assuming no loss, constant voltage and no line transients. On short low-voltage lines instability comes first from line transients, while the first-order model says the system is always stable; for low-voltage microgrids this hop is broken."
+    },
+    {
+      "from": "f_sine",
+      "to": "e_workpoint",
+      "kind": "ideal",
+      "verdict": "works",
+      "why": "In a high-voltage inductive network, whether a synchronous steady state exists is whether these equations have a solution. When resistance is comparable to reactance, the prediction can be wrong by a factor of several, so it cannot be used as is."
+    },
+    {
+      "from": "f_poly",
+      "to": "d4_loops",
+      "kind": "tool",
+      "verdict": "unused",
+      "why": "Homotopy methods can enumerate all solutions. But their work is counted by the number of complex solutions, so a tight upper bound on real solutions saves no computation."
+    },
+    {
+      "from": "d4_vor",
+      "to": "e_parallel",
+      "kind": "same",
+      "verdict": "works",
+      "why": "It analyzes droop inverters directly on a model with line transients and gives exactly the stability limit that low-voltage microgrids meet first."
+    },
+    {
+      "from": "d4_vor",
+      "to": "d4_a_droop",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It gives the upper limit of the droop gain as a function of line impedance, can be used directly for tuning, and shows that shorter lines need more care."
+    },
+    {
+      "from": "e_parallel",
+      "to": "d4_a_droop",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Whether several paralleled units are stable comes down, in design, to the choice of droop gains, filters and coupling impedance, and line transients cannot be left out."
+    },
+    {
+      "from": "d4_dccpl",
+      "to": "d4_robust",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The feasible loads of a DC resistive network form a convex set, so the question for a family of loads becomes a check of vertices. The same holds for two AC nodes but not for more."
+    },
+    {
+      "from": "d4_robust",
+      "to": "e_workpoint",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Whether a steady operating point always exists when the load can be anywhere in a range is exactly this problem. For meshed AC networks with losses there are only conservative methods, with no figures on how conservative they are."
+    },
+    {
+      "from": "e_workpoint",
+      "to": "d4_a_vertex",
+      "kind": "same",
+      "verdict": "works",
+      "why": "DC networks and two AC nodes have formulas into which numbers can be put directly, so checking the vertices is enough; meshed AC networks need a fine scan of the interior."
+    },
+    {
+      "from": "d4_eac",
+      "to": "d4_swing",
+      "kind": "same",
+      "verdict": "works",
+      "why": "For a single unit whose power depends only on the power angle and whose damping is not negative, the equal-area condition still holds on the power–angle curve under limiting, as a sufficient condition. Several units, or limiters with memory, are not covered."
+    },
+    {
+      "from": "d4_special",
+      "to": "d4_swing",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Specially designed limiting methods keep the equations under limiting in a form that can be proved; conditions exist for a single unit and some multi-unit cases. Other limiting methods used in the field are not covered."
+    },
+    {
+      "from": "d4_gz",
+      "to": "f_cert",
+      "kind": "tool",
+      "verdict": "unused",
+      "why": "It shows that the stability region can be computed in principle, so computability is not what is missing. With more than two state variables the computation grows exponentially and does not reach systems of several converters."
+    },
+    {
+      "from": "d4_swing",
+      "to": "e_resync",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This is the engineering problem itself. We found no criterion that covers arbitrary limiting methods, resistance, several units and a family of faults at once, and no one gives an upper bound on how conservative a criterion is."
+    },
+    {
+      "from": "f_cert",
+      "to": "e_resync",
+      "kind": "tool",
+      "verdict": "missing",
+      "why": "One can search for a Lyapunov function system by system and obtain part of the stability region. Systems of several units with current limiting are too large, and it is not known how much is wasted."
+    },
+    {
+      "from": "f_sat",
+      "to": "e_resync",
+      "kind": "ideal",
+      "verdict": "missing",
+      "why": "Entry into and exit from limiting are decided by the waveform, the same kind of difficulty as in a loop with a limiter; here the sinusoidal coupling and the 2ᴺ combinations of several units come on top."
+    },
+    {
+      "from": "e_resync",
+      "to": "d4_a_limiter",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "What could be proved in the last two years was all obtained by designing the limiting method first and proving afterward. Half of the way out may therefore lie in standards: specify a class of limiting behavior that can be checked. How such a standard should be written is not settled."
+    },
+    {
+      "from": "d4_eac",
+      "to": "e_recover",
+      "kind": "ideal",
+      "verdict": "works",
+      "why": "It gives a sufficient condition for a single unit to recover after a fault and a lower bound on the critical clearing time. For droop control with strong damping it is conservative, by a factor of two to three in the example."
+    }
+  ]
+}

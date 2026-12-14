@@ -1,0 +1,1026 @@
+{
+  "nodes": [
+    {
+      "id": "s_ns",
+      "layer": "math",
+      "label": "Navier–Stokes smoothness",
+      "year": 2000,
+      "status": "claimed",
+      "brief": "Can a solution of the fluid equations develop infinite velocity in finite time?",
+      "detail": "In September and November 2026 it was claimed in turn that flows developing infinite velocity had been constructed; their correctness has not yet been confirmed. Heatsink simulation uses empirical turbulence models, and its main error comes from constants in them fitted to experiments. However this problem is resolved, those constants do not change.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"
+        }
+      ]
+    },
+    {
+      "id": "d6_m1",
+      "layer": "math",
+      "label": "Invariant range for a loop with limiters",
+      "status": "partial",
+      "brief": "If current and voltage start within a range and are still within it one sample later, the limit is never exceeded. How can this range be found?",
+      "detail": "Suppose the limit is still not exceeded when the disturbance is made slightly larger. Find a range that contains the initial state, is mapped into itself after one sample and lies entirely within the limits, with a method guaranteed to stop. Cell-by-cell propagation stops in theory, but the number of cells grows exponentially with the number of state variables, so it is not practical. Convex polytopes are much cheaper, but the search for one is heuristic. Still missing: a method of choosing the faces that is guaranteed to stop.",
+      "refs": [
+        {
+          "text": "Asarin–Bouajjani 2001",
+          "url": "https://lics.siglog.org/2001/AsarinBouajjani-PerturbedTuringMach.html"
+        }
+      ]
+    },
+    {
+      "id": "d6_m2",
+      "layer": "math",
+      "label": "Deciding global stability with one limiter",
+      "status": "unnamed",
+      "brief": "One limiter, two to five state variables, numerical values given: decide whether it converges from every initial state.",
+      "detail": "Global stability and the existence of an oscillation that does not graze the limits can each be confirmed in finitely many steps. What remains seems to be only critical cases, but this is not proved, and a tractable program for three to five state variables is also missing. The commonly used circle criterion is only a sufficient condition.",
+      "refs": [
+        {
+          "text": "Hu–Lin 2001",
+          "url": "https://doi.org/10.1109/81.928154"
+        }
+      ]
+    },
+    {
+      "id": "d6_m3",
+      "layer": "math",
+      "label": "How much margin guarantees recovery",
+      "status": "partial",
+      "brief": "How large must the gain margin and phase margin be so that there is no sustained oscillation once limiting is included?",
+      "detail": "A loop with comfortable linear margins can still keep oscillating after it hits its limiter, so a margin figure alone is not enough. The circle criterion and multipliers with memory give sufficient conditions on the frequency response. Still missing: a fixed threshold that depends only on the order, conditions for AC references, and conditions for limiting by vector length."
+    },
+    {
+      "id": "d6_m4",
+      "layer": "math",
+      "label": "Error of treating the inner loop as ideal",
+      "status": "unnamed",
+      "brief": "Dual-loop design treats the inner loop as infinitely fast. How far off is the actual voltage?",
+      "detail": "When the slow loop decays by itself, existing theory gives the error. When the current reference sits at its limit, the voltage loop is held and no longer decays, the error accumulates sample by sample, and there is no upper limit valid for all time. What is needed is an explicit upper bound written in the loop parameters that shrinks as the inner loop gets faster.",
+      "refs": [
+        {
+          "text": "Del Vecchio–Slotine 2011",
+          "url": "https://skoge.folk.ntnu.no/prost/proceedings/cdc-ecc-2011/data/papers/0310.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d6_m5",
+      "layer": "math",
+      "label": "Long-run averages under waveform-triggered switching",
+      "status": "unnamed",
+      "brief": "Hysteresis, sliding-mode and peak-current control: are the long-run ripple and switching frequency determinate?",
+      "detail": "The switching instants are set by the waveform reaching a threshold, and the period-to-period relation is piecewise linear. With one state variable and the absolute slope of every piece greater than 1, a long-run statistical distribution exists (reference not checked). When some pieces have slope less than 1, or there are two or more state variables, there is no general result on whether the averages exist, whether they depend on the initial state, or whether they can be computed to a given precision."
+    },
+    {
+      "id": "d6_m6",
+      "layer": "math",
+      "label": "Hysteresis and hold time for mode changes",
+      "status": "unnamed",
+      "brief": "On entering and leaving current limiting, how large must the hysteresis and the hold time be to avoid switching back and forth?",
+      "detail": "The existing result is that when all modes share the same steady state, holding each long enough gives stability. The steady states with and without current limiting are inherently different, so this result does not apply. What is required: a condition on the hysteresis and the shortest hold time under which the switching eventually stops or its count has an upper limit. With two state variables it can be obtained by following loops in the plane; with three or more there is none.",
+      "refs": [
+        {
+          "text": "Liberzon–Morse 1999",
+          "url": "https://www.eng.yale.edu/controls/1999/basic.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d6_m7",
+      "layer": "math",
+      "label": "Steady-state condition for diode circuits",
+      "status": "unnamed",
+      "brief": "In a diode circuit where only some components have resistance, when is the periodic steady state unique?",
+      "detail": "An ideal diode injects no energy into the difference of two waveforms, so the difference does not grow. Whether it decays to zero depends on whether the lossless part can avoid the resistors. What is wanted is a condition that can be checked on the netlist, for single-phase and three-phase bridges, center-tapped rectifiers and voltage multipliers, with diode forward drop, together with the number of periods needed to converge.",
+      "refs": [
+        {
+          "text": "Çamlıbel–van de Wouw 2007",
+          "url": "https://vandewouw.dc.tue.nl/CDC2007_Camlibel.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d6_m8",
+      "layer": "math",
+      "label": "Test for quantization limit cycles",
+      "status": "unnamed",
+      "brief": "With finite sampling and pulse-width resolution, will the output jump back and forth between a few codes?",
+      "detail": "The usual rules of thumb (pulse-width resolution finer than sampling resolution, integral action, a gain margin) are not sufficient, as the literature states explicitly. With a fixed word length the number of states is finite, so enumeration is possible in principle, but there are too many. What is needed is a criterion between rules of thumb and full enumeration that is rigorous yet tractable, or an upper limit on the oscillation amplitude.",
+      "refs": [
+        {
+          "text": "Peterchev 2006",
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2006/EECS-2006-22.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d6_m9",
+      "layer": "math",
+      "label": "Resynchronization of current-limited GFM units",
+      "status": "unnamed",
+      "brief": "After a fault is cleared, can several grid-forming converters with current limiting resynchronize?",
+      "detail": "For a family of faults (location, residual voltage, duration), give a condition under which, after clearing, all units resynchronize and no current exceeds its limit; the condition must be computable, not overly conservative, and its computation must grow polynomially with the number of units. The difficulty is that current limiting changes the synchronization mechanism, entry into and exit from the limiter are decided by the waveform, and the units affect each other through a network with resistance. There are results for a single unit and for particular control methods, but none in general.",
+      "refs": [
+        {
+          "text": "Dörfler–Groß 2023",
+          "url": "https://wispo.ece.wisc.edu/wp-content/uploads/sites/1352/2022/07/2022_AR_Survey.pdf"
+        },
+        {
+          "text": "Desai et al. 2024",
+          "url": "https://arxiv.org/abs/2404.07682"
+        }
+      ]
+    },
+    {
+      "id": "d6_m10",
+      "layer": "math",
+      "label": "Stability region with three or more states",
+      "status": "unnamed",
+      "brief": "From which starting states can the system return to the operating point? With more state variables this becomes infeasible to compute.",
+      "detail": "Approaching the stability region from the inside is always possible. In general its boundary cannot be computed; in the plane with structural stability it can. For three or more dimensions with corners in the right-hand side, the corresponding statements have to be written down and proved. More important is the amount of computation: in cell-by-cell propagation the number of cells grows exponentially with the number of state variables and is already very demanding for three or more; at present large numbers of simulations are the only substitute.",
+      "refs": [
+        {
+          "text": "Graça–Zhong 2024",
+          "url": "https://arxiv.org/abs/2305.14448"
+        }
+      ]
+    },
+    {
+      "id": "d6_m11",
+      "layer": "math",
+      "label": "No cycle slip for the full-chain PLL",
+      "status": "unnamed",
+      "brief": "With the current loop, current limiting and grid inductance attached, how large a sag and phase jump still allow relocking?",
+      "detail": "With only the two state variables of the PLL, the cycle-slip boundary can be followed in the phase plane. The grid voltage drop, the current loop and current limiting all change the result, so the simplified answer cannot be used directly. With everything attached there are four to six state variables, and an algorithm with proof is needed.",
+      "refs": [
+        {
+          "text": "NERC report",
+          "url": "https://www.nerc.com/pa/rrm/ea/Documents/Odessa_Disturbance_Report.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d6_m12",
+      "layer": "math",
+      "label": "An operating point for every load in a family",
+      "status": "unnamed",
+      "brief": "In a low-voltage AC network, is there a steady-state solution over an entire load range?",
+      "detail": "What is wanted is a program that either proves that every point of the load range has a solution or gives a load without a solution in a slightly enlarged range. For DC networks this is solved: the set of loads with a solution is convex, and checking the vertices is enough. With AC and resistive lines the set is not convex and the vertices are not enough; there are only estimates from the inside, and none from the outside.",
+      "refs": [
+        {
+          "text": "Jeeninga et al.",
+          "url": "https://arxiv.org/abs/2010.01076"
+        },
+        {
+          "text": "Lee et al.",
+          "url": "https://arxiv.org/abs/1803.00818"
+        }
+      ]
+    },
+    {
+      "id": "d6_m13",
+      "layer": "math",
+      "label": "When the tolerance worst case is at a corner",
+      "status": "partial",
+      "brief": "Is checking only a few corners of the component tolerances enough?",
+      "detail": "For the branch currents and voltages of a DC resistive network, the worst case is always at a corner. For circuits with LC it need not be: in one filter example the corners give a gain of 10.89, while the interior of the range reaches 22.22. What is needed is a condition that can be checked from the netlist alone, or a finite set of candidate points that can be listed."
+    },
+    {
+      "id": "d6_m14",
+      "layer": "math",
+      "label": "Error bound under parameter mismatch",
+      "status": "unnamed",
+      "brief": "The controller is designed for nominal values. Once the components deviate, is the error still within the limit?",
+      "detail": "Power-electronics papers ask this kind of question often. For linear systems with fixed but unknown parameters no mathematics is missing; divide the tolerance range into small cells and compute. When parameters vary in time, it becomes a switched system and can also be computed if there is a margin. With limiting, field weakening or speed variation, it falls back to the two statements on loops with a limiter, and there is no result."
+    },
+    {
+      "id": "d6_m15",
+      "layer": "math",
+      "label": "Worst-case steps of long-horizon MPC",
+      "status": "unnamed",
+      "brief": "How many nodes must the search tree visit at worst, and how much does early truncation cost?",
+      "detail": "Given the converter, operating range and horizon, find the maximum number of visited nodes, and the worst ratio of cost when only a given number of nodes may be visited. In one simulation report the standard algorithm took about 3.5 seconds in a transient and 1.2 milliseconds on average in steady state. The expected-complexity results from communications require random matrices, which is not the case here. The question is unrelated to whether P equals NP.",
+      "refs": [
+        {
+          "text": "Baidya et al. 2016",
+          "url": "https://opus.lib.uts.edu.au/bitstream/10453/122781/4/OCC-113284_AM.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d6_m16",
+      "layer": "math",
+      "label": "Resonance addition and radial feeders",
+      "status": "unnamed",
+      "brief": "Two small questions: the true peak of several superposed resonances; whether separate tuning on a radial feeder can be judged quickly.",
+      "detail": "First, when several close resonances add up with damping, how far is the true peak below the sum of the amplitudes? A floating-point fit suggests that it varies with the quality factor to the power minus two thirds; there is no proof. Second, when several converters on a radial feeder each tune their own gains, can the stability of the whole be decided in time polynomial in the number of units? On general networks this is proved to be hard, but the networks used there are not trees."
+    },
+    {
+      "id": "d6_m17",
+      "layer": "math",
+      "label": "Latch-up uniqueness and litz-wire error",
+      "status": "unnamed",
+      "brief": "Two questions at the physical level that can be written as mathematics; for now they are useful only in principle.",
+      "detail": "First, for the steady-state carrier equations of a four-layer device, give conditions on doping and bias that make the solution unique; the conditions must allow for impact ionization. Second, in going from single strands to the effective permeability of litz wire, give an upper bound on the loss error. The safe operating area is set by dynamic avalanche and electrothermal coupling, and litz-wire error is judged by comparison with finite elements, so solving these would leave engineering practice essentially unchanged.",
+      "refs": [
+        {
+          "text": "Alabau 1996",
+          "url": "https://www.ams.org/tran/1996-348-03/S0002-9947-96-01519-X/"
+        },
+        {
+          "text": "Hiruma et al. 2018",
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/68966/manuscript.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d6_kharitonov",
+      "layer": "thm",
+      "label": "Kharitonov's theorem",
+      "year": 1978,
+      "status": "proved",
+      "brief": "When the coefficients vary independently, checking only four polynomials tells whether the whole range is stable.",
+      "detail": "In continuous time, when each coefficient of the characteristic polynomial varies independently in an interval, the whole family is stable if and only if four fixed polynomials are stable. In an actual circuit one component value enters several coefficients at once, and then it is only a sufficient condition. In a buck-converter example, treating the intervals as independent allows an integral gain of only 3.21, while the true upper limit is 5.13."
+    },
+    {
+      "id": "d6_act_kharitonov",
+      "layer": "act",
+      "label": "Scan the resonance band beyond the corners",
+      "brief": "In a tolerance check, first judge monotonicity; if it fails, also scan the interior.",
+      "detail": "In a tolerance check, first judge monotonicity; if it fails, also scan the interior. This step comes from \"Kharitonov's theorem\". First see whether the performance measure is monotone in each component; if so, check only the corners; if not, scan finely inside the range, especially where the resonance is close to the sampling frequency. Do not apply it when the assumptions are not met; go back to computing on the full model."
+    },
+    {
+      "id": "d6_haraux",
+      "layer": "thm",
+      "label": "Periodic forcing of systems whose differences do not grow",
+      "year": 1978,
+      "status": "proved",
+      "brief": "If the difference of any two waveforms does not grow and the excitation is periodic, a bounded waveform tends to a periodic solution.",
+      "detail": "This is a result from the 1970s. It requires the system to belong to the class of gradient flows of a convex function; circuits with both L and C belong only to general systems whose differences do not grow, and one must also check whether the lossless part can avoid the resistors.",
+      "refs": [
+        {
+          "text": "Baillon–Haraux 1977",
+          "url": "https://www.doi.org/10.1007/BF00280830"
+        },
+        {
+          "text": "Haraux 1978",
+          "url": "https://www.numdam.org/item/AIF_1978__28_2_201_0"
+        }
+      ]
+    },
+    {
+      "id": "d6_act_haraux",
+      "layer": "act",
+      "label": "Simulate from two different initial states",
+      "brief": "Accept it as the steady state only when the two end-of-period values agree.",
+      "detail": "Accept it as the steady state only when the two end-of-period values agree. This step comes from \"Periodic forcing of systems whose differences do not grow\". Comparing two starting states is a practical check, not a proof. Do not apply it when the assumptions are not met; go back to computing on the full model."
+    },
+    {
+      "id": "d6_lyap1",
+      "layer": "thm",
+      "label": "First Lyapunov coefficient",
+      "status": "proved",
+      "brief": "A number computed from second and third derivatives that tells whether an oscillation grows slowly or jumps away suddenly.",
+      "detail": "If the coefficient is negative, the oscillation amplitude grows slowly from zero past the critical point; if it is positive, an unstable oscillation already exists before the critical point, and a disturbance that crosses it does not come back. For a source with series resistance and inductance, a capacitor and a constant-power load, this coefficient is always positive. In the 400-volt, 10-kilowatt example, with small-signal stability already present, a voltage deviation above about 86 volts still causes collapse.",
+      "refs": [
+        {
+          "text": "Benedetti et al. 2026",
+          "url": "https://arxiv.org/abs/2607.18894"
+        }
+      ]
+    },
+    {
+      "id": "d6_act_lyap1",
+      "layer": "act",
+      "label": "State the tolerable voltage deviation",
+      "brief": "With a constant-power load, follow \"small-signal stable\" with a tolerable deviation.",
+      "detail": "With a constant-power load, follow \"small-signal stable\" with a tolerable deviation. This step comes from \"First Lyapunov coefficient\". It gives how large a voltage deviation can be tolerated under small-signal stability; near the critical point the value from the formula differs from simulation of the full equations by a few percent. Do not apply it when the assumptions are not met; go back to computing on the full model."
+    },
+    {
+      "id": "d6_average",
+      "layer": "thm",
+      "label": "Averaging theorem",
+      "status": "proved",
+      "brief": "When the switching frequency is high enough, the switching model and the averaged model agree in steady state and stability.",
+      "detail": "If the operating point of the averaged model is stable with a margin, the frequency is high enough and the switching instants are not set by the waveform, then with all three satisfied the switching model has a unique periodic solution nearby with the same stability. In the boost-converter example, doubling the frequency halves the largest deviation within a period and reduces the difference of the period averages to one quarter. The theorem does not say how high the frequency must be."
+    },
+    {
+      "id": "d6_act_average",
+      "layer": "act",
+      "label": "Check three conditions before averaging",
+      "brief": "The operating point has a margin, the frequency is high, and the switching instants are not set by the waveform.",
+      "detail": "The operating point has a margin, the frequency is high, and the switching instants are not set by the waveform. This step comes from \"Averaging theorem\". When the three assumptions hold, the averaged model can safely be used to judge stability and compute the steady state; for peaks and ripple one must still go back to the switching model. Peak current-mode control does not satisfy the third. Do not apply it when the assumptions are not met; go back to computing on the full model."
+    },
+    {
+      "id": "d6_monotone",
+      "layer": "thm",
+      "label": "Convergence theorem for monotone systems",
+      "status": "proved",
+      "brief": "If a rise in one node voltage never pulls another node down, the network does not oscillate persistently.",
+      "detail": "When each node has only one state variable and all couplings push each other upward, the waveform with the higher initial value always stays higher. Started from the no-load voltage, the waveforms of a DC network fall monotonically: if there is an operating point they stop at the one with the highest voltage, and if not they fall until collapse, so one simulation decides whether an operating point exists. The assumption fails once line inductance is included.",
+      "refs": [
+        {
+          "text": "Matveev et al.",
+          "url": "https://arxiv.org/abs/1809.08127"
+        }
+      ]
+    },
+    {
+      "id": "d6_act_monotone",
+      "layer": "act",
+      "label": "Simulate once from the no-load voltage",
+      "brief": "Where it stops is the highest operating point; if it falls to zero, there is none.",
+      "detail": "Where it stops is the highest operating point; if it falls to zero, there is none. This step comes from \"Convergence theorem for monotone systems\". Simulating the first-order model once from the no-load voltage tells whether a DC network with constant-power loads has an operating point, and where it lands is the operating point with the highest voltage. Do not apply it when the assumptions are not met; go back to computing on the full model."
+    },
+    {
+      "id": "d6_my",
+      "layer": "thm",
+      "label": "Planar Markus–Yamabe theorem",
+      "year": 1960,
+      "status": "proved",
+      "brief": "With two state variables, if the linearization is stable everywhere, the system converges from any initial state.",
+      "detail": "Posed in 1960. Proved for two state variables, continuous time and smooth equations; from three state variables on there are counterexamples. Applied to a bus with a nonlinear load, the condition says that the slope of the load-current curve must not be more negative than the smaller of rC/L and 1/r. A constant-power load can satisfy it only if it has an undervoltage knee.",
+      "refs": [
+        {
+          "text": "Llibre–Zhang 2021",
+          "url": "https://ddd.uab.cat/pub/artpub/2021/257109/LliZha2021b.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d6_act_my",
+      "layer": "act",
+      "label": "Give the load an undervoltage knee",
+      "brief": "Below the knee voltage, make the load resistive, then choose the capacitance by the formula.",
+      "detail": "Below the knee voltage, make the load resistive, then choose the capacitance by the formula. This step comes from \"Planar Markus–Yamabe theorem\". It gives a guarantee with no limit on the size of the disturbance and, conversely, the smallest bus capacitance: 309 microfarads in the example with 48 volts, 2 kilowatts and a knee at 36 volts. It is limited to two state variables, and the source must never enter current limiting. Do not apply it when the assumptions are not met; go back to computing on the full model."
+    },
+    {
+      "id": "d6_treewidth",
+      "layer": "thm",
+      "label": "Tree-decomposition algorithm",
+      "status": "proved",
+      "brief": "When a network is close to a tree, split a large matrix into many small ones for the computation.",
+      "detail": "Treewidth measures how far a network is from a tree: a tree has 1, a single ring 2. Semidefinite programming only requires each small block to be positive semidefinite; the remaining entries can always be filled in. Measured treewidths of various grids lie between 2 and 26, and with such blocks problems with more than thirteen thousand nodes have been computed. That grids have small treewidth is experience, not guaranteed by a theorem; and the solution of the relaxation need not correspond to actual voltages.",
+      "refs": [
+        {
+          "text": "Zhang–Lavaei",
+          "url": "https://arxiv.org/abs/1710.03475"
+        },
+        {
+          "text": "Bienstock–Muñoz",
+          "url": "https://arxiv.org/abs/1501.00288"
+        }
+      ]
+    },
+    {
+      "id": "d6_act_treewidth",
+      "layer": "act",
+      "label": "Split large optimizations along the graph",
+      "brief": "When optimizing or checking several converters plus lines, do not build the whole matrix at the start.",
+      "detail": "When optimizing or checking several converters plus lines, do not build the whole matrix at the start. This step comes from \"Tree-decomposition algorithm\". The line graph of a grid is close to a tree and each line involves only the voltages at its two ends, which suits splitting along the graph. This hop rests on measurements, not on a theorem. Do not apply it when the assumptions are not met; go back to computing on the full model."
+    },
+    {
+      "id": "d6_curtis",
+      "layer": "thm",
+      "label": "Unique recovery of planar resistor networks",
+      "year": 1998,
+      "status": "proved",
+      "brief": "Which internal resistances can be computed uniquely from measurements between terminals.",
+      "detail": "When the branches do not cross and none is redundant, the resistance of each branch is determined uniquely by terminal measurements. With n terminals at most n(n−1)/2 branches can be distinguished. For two resistors in series whose midpoint is not brought out, only the sum is known; for several wires in parallel between the same two points, only the total conductance. This works for DC resistance, not for parasitic inductance with mutual coupling.",
+      "refs": [
+        {
+          "text": "Curtis–Ingerman–Morrow 1998",
+          "url": "https://sites.math.washington.edu/~curtis/cim.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d6_act_curtis",
+      "layer": "act",
+      "label": "Count Kelvin terminals before layout",
+      "brief": "Monitor at most n(n−1)/2 branches separately, and bring the midpoints out.",
+      "detail": "Monitor at most n(n−1)/2 branches separately, and bring the midpoints out. This step comes from \"Unique recovery of planar resistor networks\". A broken bond wire raises the resistance of its branch, and with enough terminals one can tell which branch it is. It shows only whether branches can be distinguished and does not give the remaining lifetime. Do not apply it when the assumptions are not met; go back to computing on the full model."
+    },
+    {
+      "id": "d6_smale9",
+      "layer": "math",
+      "label": "Strongly polynomial linear programming",
+      "year": 1998,
+      "status": "claimed",
+      "brief": "Does linear programming have a fast algorithm whose number of steps depends only on the size, not on the numerical values?",
+      "detail": "Smale's 9th problem, listed in 1998; in 2026 it was claimed to be solved, not yet confirmed. Power electronics uses linear programming in predictive control and in linearized power flow. For predictive control the worst number of steps for a specific problem can already be computed offline.",
+      "refs": [
+        {
+          "text": "Arnström–Axehill",
+          "url": "https://arxiv.org/abs/2003.07605"
+        }
+      ]
+    },
+    {
+      "id": "d6_jac",
+      "layer": "math",
+      "label": "Jacobian conjecture",
+      "year": 1939,
+      "status": "claimed",
+      "brief": "Is a polynomial map whose determinant is a nonzero constant always one-to-one?",
+      "detail": "Posed in 1939. In 2026 a counterexample in three variables was claimed; two variables are still open. The determinant of circuit equations changes with the operating point and is never constant, so the assumption is not met. If it is relaxed to nonzero everywhere, there is already a counterexample in two variables. The uniqueness results used in engineering are other theorems with additional conditions."
+    },
+    {
+      "id": "d6_kam",
+      "layer": "math",
+      "label": "KAM and Arnold diffusion",
+      "year": 1964,
+      "status": "open",
+      "brief": "After a small perturbation, does a lossless system slowly drift away in the long run?",
+      "detail": "The theory is about systems without loss. Actual circuits always have resistance, the deviation shrinks every period, and the long-run behavior is set by decay, so that extremely slow drift does not occur. For an ideal lossless LC model the corresponding equations can be written, but adding any resistance changes the conclusion, so it is not used for the long-run limit question of converters."
+    },
+    {
+      "id": "d6_calderon",
+      "layer": "math",
+      "label": "Interior conductivity from boundary data",
+      "year": 1980,
+      "status": "open",
+      "brief": "Measuring only at the surface, can the conductivity at every interior point be computed uniquely?",
+      "detail": "Posed in 1980; some cases are proved. It requires arbitrarily many measurements over the whole surface, while a power module has only a few terminals. In addition, the known stability is of logarithmic type, so measurement errors are strongly amplified (not checked). Actual detection of solder voids uses other measurement methods and does not depend on it.",
+      "refs": [
+        {
+          "text": "Survey arXiv:1411.8001",
+          "url": "https://arxiv.org/abs/1411.8001"
+        }
+      ]
+    },
+    {
+      "id": "d6_dla",
+      "layer": "math",
+      "label": "Fractal dimension of DLA",
+      "year": 1981,
+      "status": "open",
+      "brief": "What is the overall fractal dimension of a randomly grown branching shape?",
+      "detail": "Posed in 1981. In the plane it is about 1.71 numerically, and the proved lower bound is 1.5. Electrical trees in insulation look similar, so it has been used to model them. But the time to breakdown is set by the speed of the foremost tip and the partial-discharge energy; however accurately the overall dimension is computed, the lifetime does not follow from it and must still be determined by accelerated aging tests.",
+      "refs": [
+        {
+          "text": "arXiv:1705.06095",
+          "url": "https://arxiv.org/abs/1705.06095"
+        }
+      ]
+    },
+    {
+      "id": "d6_sof",
+      "layer": "math",
+      "label": "Hardness of fixed-structure controllers",
+      "year": 1997,
+      "status": "claimed",
+      "brief": "Given a structure such as PI, how hard is it to decide whether stabilizing gains exist?",
+      "detail": "Whether static output feedback can stabilize a system: the difficulty of deciding this has been open since 1997, and in 2026 several preprints claimed to prove that it is hard. With the integrator merged into the plant, PI control is indeed a special case. But hardness appears only as the size keeps growing. A single converter has only two to ten gains, a fine scan gives the answer, and it can show that no stabilizing gains with a margin exist.",
+      "refs": [
+        {
+          "text": "Blondel–Tsitsiklis 1997",
+          "url": "https://www.mit.edu/~jnt/Papers/J067-97-vb-contr.pdf"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "d6_m1",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: If current and voltage start within a range and are still within it one sample later, the limit is never exceeded. How can this range be found?"
+    },
+    {
+      "from": "d6_m1",
+      "to": "e_limit",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "A digital loop with limiters must be guaranteed to stay within limits under any reference and any load sequence, and what is missing is exactly such a range that can always be found. Today each design is tried individually, and failing to find a range does not mean the limit will be exceeded."
+    },
+    {
+      "from": "d6_m2",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: One limiter, two to five state variables, numerical values given: decide whether it converges from every initial state."
+    },
+    {
+      "from": "d6_m2",
+      "to": "e_recover",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Whether the loop recovers after a large disturbance saturates the control variable is, for a loop with a single limiter, exactly this decision problem. Existing frequency-domain criteria give only sufficient conditions; when they cannot decide, one can only scan initial states, with no guarantee."
+    },
+    {
+      "from": "d6_m3",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: How large must the gain margin and phase margin be so that there is no sustained oscillation once limiting is included?"
+    },
+    {
+      "from": "d6_m3",
+      "to": "e_recover",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Design assumes by default that enough margin means recovery from limiting, but the linear margins themselves do not guarantee this. Existing frequency-response conditions are sufficient only."
+    },
+    {
+      "from": "d6_m4",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: Dual-loop design treats the inner loop as infinitely fast. How far off is the actual voltage?"
+    },
+    {
+      "from": "d6_m4",
+      "to": "e_limit",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Limit checks are often done on a simplified model with an ideal inner loop, and carrying the conclusion over to the real loop requires adding this error. No upper limit is available for how the error accumulates during limiting, so one has to recompute on the full model."
+    },
+    {
+      "from": "d6_m5",
+      "to": "f_exp",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: Hysteresis, sliding-mode and peak-current control: are the long-run ripple and switching frequency determinate?"
+    },
+    {
+      "from": "d6_m5",
+      "to": "e_ripple",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "The mean switching frequency determines the switching loss and the filter design. Without a general result one can only simulate for a long time, without knowing whether another starting state would change the outcome."
+    },
+    {
+      "from": "d6_m6",
+      "to": "f_switch",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: On entering and leaving current limiting, how large must the hysteresis and the hold time be to avoid switching back and forth?"
+    },
+    {
+      "from": "d6_m6",
+      "to": "e_switchstab",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Jumping back and forth between entering and leaving current limiting, or between continuous and discontinuous conduction, is a special case of switching stability. But the two modes have different steady states, so the existing hold-time result cannot be used, and one relies on tuning in the field."
+    },
+    {
+      "from": "d6_m7",
+      "to": "f_lcp",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: In a diode circuit where only some components have resistance, when is the periodic steady state unique?"
+    },
+    {
+      "from": "d6_m7",
+      "to": "e_steady",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "To know whether a simulation from another starting state can differ, what is missing is a condition that can be checked directly on the netlist."
+    },
+    {
+      "from": "d6_m8",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: With finite sampling and pulse-width resolution, will the output jump back and forth between a few codes?"
+    },
+    {
+      "from": "d6_m8",
+      "to": "e_ripple",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "The slow back-and-forth jumping caused by quantization adds to the output ripple at a frequency that is not fixed, which is hard for a filter to handle. Today it is avoided by higher resolution and dithering; there is no rigorous condition that can be checked beforehand."
+    },
+    {
+      "from": "d6_m9",
+      "to": "f_sine",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: After a fault is cleared, can several grid-forming converters with current limiting resynchronize?"
+    },
+    {
+      "from": "d6_m9",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: After a fault is cleared, can several grid-forming converters with current limiting resynchronize?"
+    },
+    {
+      "from": "d6_m9",
+      "to": "e_resync",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This engineering question needs the result directly, and we found no alternative way to compute it. Simulating case by case shows only that the faults tried cause no problem."
+    },
+    {
+      "from": "d6_m10",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: From which starting states can the system return to the operating point? With more state variables this becomes infeasible to compute."
+    },
+    {
+      "from": "d6_m10",
+      "to": "f_pll",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: From which starting states can the system return to the operating point? With more state variables this becomes infeasible to compute."
+    },
+    {
+      "from": "d6_m10",
+      "to": "e_recover",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Whether the system recovers after a large disturbance is the question of whether the state after the disturbance lies in the stability region. With two state variables one can follow loops in the plane; actual loops have at least three to six state variables, and a tractable method is missing."
+    },
+    {
+      "from": "d6_m11",
+      "to": "f_pll",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: With the current loop, current limiting and grid inductance attached, how large a sag and phase jump still allow relocking?"
+    },
+    {
+      "from": "d6_m11",
+      "to": "e_pll",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Setting the threshold of phase-jump protection requires a quantitative result on how large a jump the PLL can withstand. Existing results cover only the simplified model with two state variables; with the other parts attached there are none."
+    },
+    {
+      "from": "d6_m12",
+      "to": "f_sine",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: In a low-voltage AC network, is there a steady-state solution over an entire load range?"
+    },
+    {
+      "from": "d6_m12",
+      "to": "e_workpoint",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "A single operating condition takes a few milliseconds to compute; what is missing is a guarantee for a whole family of loads. Low-voltage networks with a high share of constant-power loads need it most; otherwise one can only compute samples."
+    },
+    {
+      "from": "d6_m13",
+      "to": "f_param",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: Is checking only a few corners of the component tolerances enough?"
+    },
+    {
+      "from": "d6_m13",
+      "to": "e_tol",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Worst-case analysis is done every day, usually by checking only corners or by random sampling. Corners miss a resonance inside the range and sampling misses a narrow resonance band; a condition that can be checked beforehand is missing."
+    },
+    {
+      "from": "d6_m14",
+      "to": "f_param",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: The controller is designed for nominal values. Once the components deviate, is the error still within the limit?"
+    },
+    {
+      "from": "d6_m14",
+      "to": "f_sat",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: The controller is designed for nominal values. Once the components deviate, is the error still within the limit?"
+    },
+    {
+      "from": "d6_m14",
+      "to": "e_tol",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Parameter mismatch in predictive control and observers is essentially the dynamic version of a tolerance check. In the linear case what is missing is carrying out the computation; with limiting, a mathematical result is missing."
+    },
+    {
+      "from": "d6_m15",
+      "to": "f_int",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: How many nodes must the search tree visit at worst, and how much does early truncation cost?"
+    },
+    {
+      "from": "d6_m15",
+      "to": "e_mpc",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "The time per sample of a controller is fixed, so what is wanted is an upper limit for the worst sample. Today there are only simulation statistics; the safe practice is to cap the number of nodes and accept a suboptimal solution, without knowing how much is lost."
+    },
+    {
+      "from": "d6_m16",
+      "to": "f_param",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: Two small questions: the true peak of several superposed resonances; whether separate tuning on a radial feeder can be judged quickly."
+    },
+    {
+      "from": "d6_m16",
+      "to": "e_parallel",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "Several converters hang on one radial feeder, and each tunes only its own gains. The hardness result for general networks does not apply to trees, and nobody has answered whether a fast decision method exists."
+    },
+    {
+      "from": "d6_m17",
+      "to": "f_pde",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "This statement was posed directly for this form of equation, with no analogy in between. It has no recognized name and was worked back from an engineering problem: Two questions at the physical level that can be written as mathematics; for now they are useful only in principle."
+    },
+    {
+      "from": "d6_m17",
+      "to": "e_life",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "When a device latches up, the current runs away and the device is destroyed outright. Uniqueness of the steady-state solution answers only whether latch-up is possible, not when it occurs during a transient, so even with such a condition the use is limited."
+    },
+    {
+      "from": "d6_m17",
+      "to": "e_core",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "The equivalent model of litz wire has no upper bound on its error, so winding-loss calculations can only be compared with finite elements case by case. An upper bound would save some of these comparisons, but the loss error comes mainly from material data."
+    },
+    {
+      "from": "d6_kharitonov",
+      "to": "f_param",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "Write the coefficients of the closed-loop characteristic polynomial as functions of the component values and see whether they vary independently. If so, check only four; if not, it gives a conservative sufficient condition. In circuits one capacitor often enters several coefficients at once, so it mostly serves only as a sufficient condition."
+    },
+    {
+      "from": "d6_kharitonov",
+      "to": "e_tol",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "First see whether the performance measure is monotone in each component; if so, check only the corners; if not, scan finely inside the range, especially where the resonance is close to the sampling frequency."
+    },
+    {
+      "from": "e_tol",
+      "to": "d6_act_kharitonov",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The starting point is a proved theorem whose assumptions can be checked one by one on the circuit equations, so practice can be changed directly: In a tolerance check, first judge monotonicity; if it fails, also scan the interior."
+    },
+    {
+      "from": "d6_haraux",
+      "to": "f_lcp",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "For an ideal diode the product of current and reverse voltage is zero. After subtracting two waveforms the product is not positive, so the stored energy of the difference never increases, which is exactly the assumption of the theorem."
+    },
+    {
+      "from": "d6_haraux",
+      "to": "e_steady",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It applies when the difference of two waveforms never grows, and it reduces the question to whether the lossless part can avoid the resistors."
+    },
+    {
+      "from": "e_steady",
+      "to": "d6_act_haraux",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The starting point is a proved theorem whose assumptions can be checked one by one on the circuit equations, so practice can be changed directly: Accept it as the steady state only when the two end-of-period values agree."
+    },
+    {
+      "from": "d6_lyap1",
+      "to": "f_exp",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The current of a constant-power load is power divided by voltage; expanding it to third order at the operating point gives the coefficient in closed form. It applies only to smooth equations; for hard limiting one has to look at the equivalent gain."
+    },
+    {
+      "from": "d6_lyap1",
+      "to": "e_recover",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It gives how large a voltage deviation can be tolerated under small-signal stability; near the critical point the value from the formula differs from simulation of the full equations by a few percent."
+    },
+    {
+      "from": "e_recover",
+      "to": "d6_act_lyap1",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The starting point is a proved theorem whose assumptions can be checked one by one on the circuit equations, so practice can be changed directly: With a constant-power load, follow \"small-signal stable\" with a tolerable deviation."
+    },
+    {
+      "from": "d6_average",
+      "to": "f_switch",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "A switching circuit switches among several linear equations with a fixed period. With time normalized by the period this is exactly the form of the theorem, and the switching period is the small parameter."
+    },
+    {
+      "from": "d6_average",
+      "to": "e_steady",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "When the three assumptions hold, the averaged model can safely be used to judge stability and compute the steady state; for peaks and ripple one must still go back to the switching model. Peak current-mode control does not satisfy the third."
+    },
+    {
+      "from": "e_steady",
+      "to": "d6_act_average",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The starting point is a proved theorem whose assumptions can be checked one by one on the circuit equations, so practice can be changed directly: The operating point has a margin, the frequency is high, and the switching instants are not set by the waveform."
+    },
+    {
+      "from": "d6_monotone",
+      "to": "f_graph",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "When the lines of a DC network are represented by resistors, there are only positive conductances between neighboring nodes, and the negative resistance of a constant-power load affects only its own node, so the assumption holds."
+    },
+    {
+      "from": "d6_monotone",
+      "to": "e_workpoint",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "Simulating the first-order model once from the no-load voltage tells whether a DC network with constant-power loads has an operating point, and where it lands is the operating point with the highest voltage."
+    },
+    {
+      "from": "e_workpoint",
+      "to": "d6_act_monotone",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The starting point is a proved theorem whose assumptions can be checked one by one on the circuit equations, so practice can be changed directly: Where it stops is the highest operating point; if it falls to zero, there is none."
+    },
+    {
+      "from": "d6_my",
+      "to": "f_lcp",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "A load that becomes resistive at the undervoltage knee is piecewise, just like a diode changing state. Rounding the corner, with slopes that stay between the values on the two sides, satisfies the smoothness assumption."
+    },
+    {
+      "from": "d6_my",
+      "to": "e_recover",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It gives a guarantee with no limit on the size of the disturbance and, conversely, the smallest bus capacitance: 309 microfarads in the example with 48 volts, 2 kilowatts and a knee at 36 volts. It is limited to two state variables, and the source must never enter current limiting. The theorem requires a stable linearization at every point of the plane; checking only the operating points is not enough."
+    },
+    {
+      "from": "e_recover",
+      "to": "d6_act_my",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The starting point is a proved theorem whose assumptions can be checked one by one on the circuit equations, so practice can be changed directly: Below the knee voltage, make the load resistive, then choose the capacitance by the formula."
+    },
+    {
+      "from": "d6_treewidth",
+      "to": "f_graph",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The line graph of a grid is close to a tree and each line involves only the voltages at its two ends, which suits splitting along the graph. This hop rests on measurements, not on a theorem."
+    },
+    {
+      "from": "d6_treewidth",
+      "to": "d6_act_treewidth",
+      "kind": "same",
+      "verdict": "works",
+      "why": "After splitting along the network graph, the computation grows roughly with the number of nodes and no longer with its square. When optimizing or checking several converters plus lines, do not build the whole matrix at the start. The end of this chain is mainly on the grid side."
+    },
+    {
+      "from": "d6_curtis",
+      "to": "f_graph",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "At DC, the bond wires and Kelvin terminals of a power module form a small resistor network with few branches and essentially no crossings, so the assumptions can be checked one by one."
+    },
+    {
+      "from": "d6_curtis",
+      "to": "e_life",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "A broken bond wire raises the resistance of its branch, and with enough terminals one can tell which branch it is. It shows only whether branches can be distinguished and does not give the remaining lifetime."
+    },
+    {
+      "from": "e_life",
+      "to": "d6_act_curtis",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The starting point is a proved theorem whose assumptions can be checked one by one on the circuit equations, so practice can be changed directly: Monitor at most n(n−1)/2 branches separately, and bring the midpoints out."
+    },
+    {
+      "from": "d6_smale9",
+      "to": "f_int",
+      "kind": "tool",
+      "verdict": "unused",
+      "why": "Every hop holds, but what a controller needs is the worst number of steps of its built-in algorithm on this family of problems. That can already be computed offline, and whether a new algorithm exists does not change it."
+    },
+    {
+      "from": "d6_smale9",
+      "to": "e_mpc",
+      "kind": "tool",
+      "verdict": "unused",
+      "why": "Every hop holds, but what a controller needs is the worst number of steps of its built-in algorithm on this family of problems. That can already be computed offline, and whether a new algorithm exists does not change it."
+    },
+    {
+      "from": "d6_jac",
+      "to": "f_poly",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the first hop: the determinant of circuit equations is not constant and even becomes zero at the voltage-collapse point, so the assumption of the conjecture fails and the two sides only look alike."
+    },
+    {
+      "from": "d6_jac",
+      "to": "e_workpoint",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the first hop: the determinant of circuit equations is not constant and even becomes zero at the voltage-collapse point, so the assumption of the conjecture fails and the two sides only look alike."
+    },
+    {
+      "from": "d3_hilbert16",
+      "to": "f_sat",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the second hop: going from planar polynomial equations to a loop with a limiter and several state variables is only an analogy, and an upper bound on the number cannot confirm that simulation has found all oscillations."
+    },
+    {
+      "from": "d3_hilbert16",
+      "to": "e_recover",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the second hop: going from planar polynomial equations to a loop with a limiter and several state variables is only an analogy, and an upper bound on the number cannot confirm that simulation has found all oscillations."
+    },
+    {
+      "from": "d6_kam",
+      "to": "f_switch",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the first hop: the theory requires a lossless system, while circuits have losses. With resistance added, the long-run behavior is set by decay and the assumption fails."
+    },
+    {
+      "from": "d6_kam",
+      "to": "e_limit",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the first hop: the theory requires a lossless system, while circuits have losses. With resistance added, the long-run behavior is set by decay and the assumption fails."
+    },
+    {
+      "from": "d6_calderon",
+      "to": "f_pde",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the second hop: the theorem needs arbitrary measurements over the whole surface, while a module has only a few terminals; nor does the unsolved part concern measurements that engineering can make."
+    },
+    {
+      "from": "d6_calderon",
+      "to": "e_life",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the second hop: the theorem needs arbitrary measurements over the whole surface, while a module has only a few terminals; nor does the unsolved part concern measurements that engineering can make."
+    },
+    {
+      "from": "d6_dla",
+      "to": "f_pde",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the second and third hops: going from the random-growth model to electrical trees rests on experience, and there is no way from the overall dimension to the time to breakdown; the lifetime is set by the foremost tip and by partial discharge."
+    },
+    {
+      "from": "d6_dla",
+      "to": "e_life",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Broken at the second and third hops: going from the random-growth model to electrical trees rests on experience, and there is no way from the overall dimension to the time to breakdown; the lifetime is set by the foremost tip and by partial discharge."
+    },
+    {
+      "from": "d6_sof",
+      "to": "f_param",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Every hop holds, but a single converter has only a few gains and a direct scan is enough; moreover, the result points toward hardness and gives no new way of doing anything."
+    },
+    {
+      "from": "d6_sof",
+      "to": "e_recover",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Every hop holds, but a single converter has only a few gains and a direct scan is enough; moreover, the result points toward hardness and gives no new way of doing anything."
+    },
+    {
+      "from": "d5_pnp",
+      "to": "f_int",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Hard or not, problems of actual size are computed all the same. A controller cares about the worst number of steps at a fixed horizon, a concrete constant that this conjecture does not determine."
+    },
+    {
+      "from": "d5_pnp",
+      "to": "e_mpc",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Hard or not, problems of actual size are computed all the same. A controller cares about the worst number of steps at a fixed horizon, a concrete constant that this conjecture does not determine."
+    }
+  ]
+}

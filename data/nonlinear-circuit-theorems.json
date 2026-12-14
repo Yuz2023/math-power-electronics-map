@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "d7_nonexp",
+      "layer": "thm",
+      "label": "Fixed points of nonexpansive maps",
+      "year": "1977–78",
+      "status": "proved",
+      "brief": "If the distance between two waveforms never increases, bounded means that a periodic steady state exists.",
+      "detail": "Write x₀, x₁, … for the state at the start of each period and take the point c that minimizes limsup|xₖ−y|² over y. The parallelogram identity shows that the minimizer is unique; since the map does not increase distance, Πc is also a minimizer, so Πc = c. Only \"nonexpansive\" is required, not a reduction every time, so lossless resonant tanks are covered too. It gives no convergence rate.",
+      "refs": [
+        {
+          "text": "Haraux 1978",
+          "url": "https://www.numdam.org/item/AIF_1978__28_2_201_0"
+        }
+      ]
+    },
+    {
+      "id": "d7_hv",
+      "layer": "thm",
+      "label": "Unique steady state of nonlinear circuits",
+      "year": "1984–85",
+      "status": "proved",
+      "brief": "When every storage element has loss and no characteristic has a jump, the periodic steady state is unique.",
+      "detail": "It assumes that the resistive part dissipates for the difference of any two states: (x′−x)ᵀ[h(x′)−h(x)] ≥ γ‖x′−x‖², γ > 0, and that the slope of h has an upper bound. Inductors and capacitors may be nonlinear, to a degree limited by γ. The result includes an exponential convergence rate. An ideal rectifier bridge has jumps, and a lossless resonant tank has γ = 0, so neither condition is met.",
+      "refs": [
+        {
+          "text": "Hasler and Verburgh 1984",
+          "url": "https://doi.org/10.1109/TCS.1984.1085568"
+        },
+        {
+          "text": "Wyatt 1985",
+          "url": "https://doi.org/10.1109/TCS.1985.1085616"
+        }
+      ]
+    },
+    {
+      "id": "d7_zf",
+      "layer": "thm",
+      "label": "Zames–Falb multipliers",
+      "year": "1968",
+      "status": "proved",
+      "brief": "Find a frequency-domain weight for the limiter, and the test can be wider than the circle criterion.",
+      "detail": "A limiter is monotone with slope between 0 and 1, so the product of the part cut off and \"the output deviation of this sample minus h times the output deviation of the next sample\" is nonnegative at every sample. Summing over time and converting to the frequency domain gives the loop an extra factor 1−h·e^(−jθ). General multipliers can have many terms; this is the simplest one. The reference must be constant.",
+      "refs": [
+        {
+          "text": "Carrasco et al.",
+          "url": "https://arxiv.org/abs/1812.02397"
+        },
+        {
+          "text": "Seiler and Carrasco",
+          "url": "https://arxiv.org/abs/2009.02468"
+        }
+      ]
+    },
+    {
+      "id": "d7_set",
+      "layer": "form",
+      "label": "Invariant range of states",
+      "brief": "Start inside, take one sample, still inside; over the whole range the reading does not exceed the limit.",
+      "detail": "Look for a set S that contains all starting states, is mapped into itself by one sample for every allowed input, and on which the reading stays within the limit. If S is a convex polytope, each face can be checked with one linear program."
+    }
+  ],
+  "links": [
+    {
+      "from": "d7_nonexp",
+      "to": "f_lcp",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "With ideal diodes the stored energy of the difference of two waveforms never increases, so the period map is nonexpansive, which is exactly the assumption of this fixed-point theorem. Bounded then means that a periodic steady state exists."
+    },
+    {
+      "from": "d7_hv",
+      "to": "f_lcp",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "It requires loss for every state difference and a resistive characteristic without jumps. The voltage of an ideal bridge jumps at zero current, and the loss coefficient of a lossless resonant tank is zero, so neither assumption is met."
+    },
+    {
+      "from": "d7_zf",
+      "to": "f_sat",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The monotonicity of the limiter makes the multiplier inequality hold at every sample. When the reference varies with time, the inequality does not hold for the difference of two waveforms."
+    },
+    {
+      "from": "f_sat",
+      "to": "d7_set",
+      "kind": "same",
+      "verdict": "works",
+      "why": "One step is piecewise linear, so whether the range can be left is checked segment by segment."
+    },
+    {
+      "from": "f_cert",
+      "to": "d7_set",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "A set of nonnegative multipliers for each face is enough to check a convex polytope."
+    },
+    {
+      "from": "d7_set",
+      "to": "e_limit",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Finding one range guarantees that no input sequence exceeds the limit. Not finding one does not mean that the limit will be exceeded."
+    }
+  ]
+}

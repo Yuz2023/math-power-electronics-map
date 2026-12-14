@@ -1,0 +1,593 @@
+{
+  "nodes": [
+    {
+      "id": "d5_she",
+      "layer": "math",
+      "label": "Number of solutions in harmonic elimination",
+      "year": 1973,
+      "status": "open",
+      "brief": "Given the number of switching angles and several harmonics to be exactly zero, there is no general formula for how many solutions the equations have.",
+      "detail": "With quarter-wave symmetry, each harmonic amplitude is proportional to cos nα₁ − cos nα₂ + …. The change of variables y = ±cos α turns this into conditions on sums of several odd powers. With three angles and the 5th and 7th eliminated, it reduces to one cubic equation, so there are at most three solutions; at a modulation index of 0.8 there are two. When consecutive low-order harmonics are eliminated in the single-phase case, power sums show that there is at most one. The three-phase case with any number of angles has no general answer.",
+      "refs": [
+        {
+          "text": "Al-Hitmi et al. 2018",
+          "url": "https://www.mdpi.com/1996-1073/11/2/458"
+        },
+        {
+          "text": "Jing et al. 2022",
+          "url": "https://mdpi.com/1996-1073/15/5/1696/htm"
+        }
+      ]
+    },
+    {
+      "id": "d5_opp",
+      "layer": "math",
+      "label": "Is the pulse-pattern lower bound attained?",
+      "year": 2025,
+      "status": "open",
+      "brief": "Semidefinite programming gives a lower bound on total distortion; the conjecture is that it equals the optimum exactly.",
+      "detail": "Write the jumps of the waveform between levels as a linear problem on measures and approximate it by a series of semidefinite programs. This gives a proved lower bound, which is then compared with the result of a local search. The one case reported explicitly in the literature differs by about 0.11%; for a few operating conditions the figures show a gap of the same order as the performance measure itself. There is no proof that the lower bound always equals the optimum, and the computation grows quickly with the order of the approximation.",
+      "refs": [
+        {
+          "text": "Miller–Karamanakos 2025",
+          "url": "https://arxiv.org/html/2512.07585v1"
+        },
+        {
+          "text": "Wachter et al. 2020",
+          "url": "https://arxiv.org/abs/2010.14853"
+        }
+      ]
+    },
+    {
+      "id": "d5_crest",
+      "layer": "math",
+      "label": "Minimum crest factor of multisines",
+      "year": 1970,
+      "status": "open",
+      "brief": "How to choose the phases of a set of equal-amplitude sines to minimize the peak. No optimum has been proved.",
+      "detail": "The RMS value does not depend on the phases; the phases change only the peak. For 31 components starting from the first harmonic, the crest factor is 7.87 with all phases equal, 1.78 with the Schroeder formula and 1.38 by numerical search. When the frequencies are consecutive and the lowest order is high enough, comparing the mean fourth power with the mean square shows that the crest factor is at least 1.225; numerical search stops at 1.56 to 1.59, and the true minimum lies between the two.",
+      "refs": [
+        {
+          "text": "Ojarand–Min 2017",
+          "url": "https://eejournal.ktu.lt/index.php/elt/article/view/18001/8730"
+        }
+      ]
+    },
+    {
+      "id": "d5_sd",
+      "layer": "math",
+      "label": "Stability test for high-order Σ-Δ",
+      "status": "open",
+      "brief": "For a single-bit high-order modulator, there is no general necessary and sufficient criterion for how large the input may be while it stays stable.",
+      "detail": "The first-order loop can be worked out completely: when the input does not exceed a (a ≤ 1), the integrator state never exceeds 1 + a, and the error of averaging M codes does not exceed 2(1+a)/M. With two or more integrators in series, the sign function acts on a combination of states, and the state may drift further and further away. The commonly used Lee criterion is neither sufficient nor necessary. Stable schemes of any order have been proved to exist, but that is not a criterion for a given loop.",
+      "refs": [
+        {
+          "text": "Reiss 2005",
+          "url": "https://aes2.org/publications/elibrary-page/?id=13304"
+        },
+        {
+          "text": "Daubechies–DeVore 2003",
+          "url": "https://annals.math.princeton.edu/2003/158-2/p09"
+        }
+      ]
+    },
+    {
+      "id": "d5_flat",
+      "layer": "math",
+      "label": "How flat can a ±1 sequence be?",
+      "year": 1957,
+      "status": "claimed",
+      "brief": "Problems of Erdős, Golay, Barker and others: how flat can the spectrum of a ±1 sequence be?",
+      "detail": "When one of two pulses is chosen in each period, the spectral shape of the dithered part is |Σ aₖzᵏ|. The average power is always n, so only the peak can be reduced. The peak of the Rudin–Shapiro construction is only 3 dB above the average. Several old conjectures remain on whether the spectrum can be flatter and the autocorrelation smaller; in 2026 it was claimed that some of them had been solved, not peer reviewed.",
+      "refs": [
+        {
+          "text": "Erdélyi 2026",
+          "url": "https://arxiv.org/abs/2608.00744"
+        },
+        {
+          "text": "Schmidt 2016",
+          "url": "https://arxiv.org/abs/1602.03722"
+        },
+        {
+          "text": "Borwein–Mossinghoff 2014",
+          "url": "https://arxiv.org/abs/1306.0045"
+        }
+      ]
+    },
+    {
+      "id": "d5_pte",
+      "layer": "math",
+      "label": "Equal sums of powers (PTE)",
+      "year": 1851,
+      "status": "open",
+      "brief": "The Prouhet–Tarry–Escott problem: find two different sets of integers whose sums of powers agree up to the k-th power.",
+      "detail": "For example, {0,3,5,6} and {1,2,4,7} both have sum 14 and sum of squares 70. Ideal solutions, with the fewest elements, have been found only for sizes 3 to 10 and 12. The problem shares power sums and Newton's identities with harmonic elimination, but it asks for integer solutions, while harmonic elimination asks for real solutions between 0 and 1 and involves only odd powers.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Prouhet%E2%80%93Tarry%E2%80%93Escott_problem"
+        },
+        {
+          "text": "Chen 2025",
+          "url": "https://arxiv.org/abs/2506.11429"
+        }
+      ]
+    },
+    {
+      "id": "d5_littlewood",
+      "layer": "math",
+      "label": "Littlewood conjecture",
+      "year": 1930,
+      "status": "open",
+      "brief": "Two real numbers can always be approximated closely at the same time with one common denominator.",
+      "detail": "The conjecture says that the lower limit of n·‖nα‖·‖nβ‖ is zero, where ‖x‖ is the distance to the nearest integer. The exceptional points are proved to form a set of dimension zero. Beat frequencies look similar, but they involve only one ratio, that of carrier to fundamental, and the amplitudes of high-order sidebands fall extremely fast as Bessel functions, so they are negligible once the carrier ratio is moderately high.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Littlewood_conjecture"
+        },
+        {
+          "text": "Einsiedler et al. 2006",
+          "url": "https://annals.math.princeton.edu/2006/164-2/p04"
+        }
+      ]
+    },
+    {
+      "id": "d5_bd",
+      "layer": "math",
+      "label": "Fewest elements in RLC synthesis",
+      "year": 1949,
+      "status": "open",
+      "brief": "Given a passive impedance curve, how many components are needed at least without transformers?",
+      "detail": "In 1931 Brune realized any positive-real impedance with ideal transformers; in 1949 Bott and Duffin removed the transformers. Each round uses 6 storage elements and turns one problem into two problems of degree lower by two, so the worst case needs 6(2^(n/2) − 1) storage elements. Some functions really do need more than twice as many storage elements as their degree. Only the case of two storage elements, plus special cases, is completely solved.",
+      "refs": [
+        {
+          "text": "Hughes 2017",
+          "url": "https://arxiv.org/abs/1611.06258"
+        },
+        {
+          "text": "Hughes 2018–19",
+          "url": "https://arxiv.org/abs/1804.01493"
+        }
+      ]
+    },
+    {
+      "id": "d5_resist",
+      "layer": "math",
+      "label": "Realizability of resistive multiports",
+      "year": 1958,
+      "status": "open",
+      "brief": "Which impedance matrices can be built with resistors only, without transformers?",
+      "detail": "A necessary condition is that each principal minor is at least the absolute value of every minor formed from the same rows and other columns. With at most three ports this is also sufficient; for more ports there is no answer. Integrated magnetics goes in the opposite direction: the core and windings come first and the equivalent circuit is then sought, and the model may contain ideal transformers, so this result is not needed.",
+      "refs": [
+        {
+          "text": "Cederbaum 1958",
+          "url": "https://doi.org/10.1049/pi-c.1958.0033"
+        },
+        {
+          "text": "Chen et al. 2013",
+          "url": "https://doi.org/10.1002/cta.1951"
+        }
+      ]
+    },
+    {
+      "id": "d5_shannon",
+      "layer": "math",
+      "label": "Shannon lower bound for switching networks",
+      "year": 1949,
+      "status": "open",
+      "brief": "Most switching functions need about 2ⁿ/n contacts, yet nobody can write down one function that is certain to be hard.",
+      "detail": "The number of two-terminal networks with s contacts is at most [n(s+1)²]^s, and there are 2^(2ⁿ) switching functions; comparing the two gives the lower bound: for n = 10 some function needs at least 67 contacts. Known explicit lower bounds only reach the order of n²/log²n. The switches of a converter are not there to implement logic functions, so this is not used.",
+      "refs": [
+        {
+          "text": "Beame et al. 2016",
+          "url": "https://arxiv.org/pdf/1608.01932"
+        },
+        {
+          "text": "OEIS A058759",
+          "url": "https://oeis.org/A058759"
+        }
+      ]
+    },
+    {
+      "id": "d5_gi",
+      "layer": "math",
+      "label": "Graph isomorphism",
+      "status": "open",
+      "brief": "Are two graphs the same except for the names of the nodes, and is there a polynomial-time algorithm?",
+      "detail": "The best known algorithm is quasi-polynomial; the full paper has not been formally published. Automatic topology generation must remove duplicates, and that is exactly this question. But circuit graphs are small and each node has few branches; for such graphs polynomial-time algorithms have long existed, and existing programs take only microseconds per graph. The real burden is the number of graphs and the definition of \"what counts as the same topology\".",
+      "refs": [
+        {
+          "text": "Babai",
+          "url": "https://arxiv.org/abs/1512.03547v2"
+        }
+      ]
+    },
+    {
+      "id": "d5_maxtree",
+      "layer": "math",
+      "label": "Graphs with the most spanning trees",
+      "status": "open",
+      "brief": "With the numbers of nodes and branches given, which connection has the most spanning trees?",
+      "detail": "In an ideal switching circuit without resistance, the number of determinate switch states is the number of spanning trees, so the question is which wiring has the most redundant states. The conjecture that uniformly most reliable graphs exist has been disproved. Small cases can be enumerated: connected graphs with 5 nodes and 7 branches have 16 to 24 spanning trees. We found no one choosing a topology by this total.",
+      "refs": [
+        {
+          "text": "Romero–Safe 2023",
+          "url": "https://arxiv.org/pdf/2303.00813"
+        }
+      ]
+    },
+    {
+      "id": "d5_rota",
+      "layer": "math",
+      "label": "Rota's conjecture",
+      "year": 1970,
+      "status": "claimed",
+      "brief": "The matroids representable over a finite field are all characterized by finitely many forbidden minors.",
+      "detail": "A matroid is an abstraction of \"which branches are linearly independent\". A proof was announced in 2013, and the full text has still not been published. The matroids of circuit graphs can be represented over any field and are the simplest kind, so the circuit side does not use this conjecture and only shares the language of matroids. Even if the full text is published, the way topologies are enumerated and switch states counted will not change.",
+      "refs": [
+        {
+          "text": "Note by Geelen",
+          "url": "https://math.uwaterloo.ca/~jfgeelen/Research/rota.html"
+        }
+      ]
+    },
+    {
+      "id": "d5_pnp",
+      "layer": "math",
+      "label": "P versus NP",
+      "year": 1971,
+      "status": "open",
+      "brief": "Can every problem whose answer is quickly verified also be solved quickly?",
+      "detail": "It is about a whole class of problems as their size grows without limit. Long-horizon predictive control has a fixed number of steps, so the number of candidates 27^N is a constant and the notion of polynomial time loses its content. Even if P = NP, an algorithm of order n¹⁰⁰ would not help a controller with a 25-microsecond sample; even if P ≠ NP, a search with a fixed number of steps remains usable.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/P_versus_NP_problem"
+        }
+      ]
+    },
+    {
+      "id": "d5_cvp",
+      "layer": "thm",
+      "label": "The closest vector problem is hard",
+      "year": 2003,
+      "status": "proved",
+      "brief": "Finding the lattice point closest to a given point is NP-hard, and stays so even for approximation within quite large factors.",
+      "detail": "The cost of predictive control is a quadratic form in the level sequence. After completing the square and factorizing, the task is to find, among finitely many lattice points, the one closest to a given point. The hardness theorem allows any dimension and any matrix; the matrix of a converter is fixed by the circuit and has special structure, and we found no one reducing a hard problem to this class of matrices. With a fixed number of steps the number of candidates is also a constant.",
+      "refs": [
+        {
+          "text": "Dinur et al. 2003",
+          "url": "https://collaborate.princeton.edu/en/publications/approximating-cvp-to-within-almost-polynomial-factors-is-np-hard/"
+        }
+      ]
+    },
+    {
+      "id": "d5_tree",
+      "layer": "thm",
+      "label": "Matrix-tree theorem",
+      "status": "proved",
+      "brief": "The number of spanning trees equals the determinant of the node admittance matrix with one row and one column removed.",
+      "detail": "Without resistance, a switch state is determinate if and only if the voltage-type elements plus the closed switches form exactly one spanning tree. Short the voltage-type elements and delete the current-type elements first; in the graph that remains, with switches only, the number of spanning trees is the number of states. One neutral-point-clamped phase: 3(6−1)−3 = 12, which agrees with checking all 64 combinations one by one."
+    },
+    {
+      "id": "d5_minor",
+      "layer": "thm",
+      "label": "Graph minor theorem",
+      "year": 2004,
+      "status": "proved",
+      "brief": "Any property closed under contraction and deletion can be decided by finitely many forbidden graphs.",
+      "detail": "Closing a switch is a contraction and opening it a deletion, so the circuit in each switch state is a minor of the original graph. The theorem guarantees that a finite list exists but does not give it; for \"can be drawn on a torus\" alone, more than 17,000 forbidden graphs are known. It looks only at the wiring, not at component values, so it helps with description only and gives no design method.",
+      "refs": [
+        {
+          "text": "Wikipedia entry",
+          "url": "https://en.wikipedia.org/wiki/Robertson%E2%80%93Seymour_theorem"
+        },
+        {
+          "text": "Myrvold–Woodcock 2018",
+          "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i1p16"
+        }
+      ]
+    },
+    {
+      "id": "d5_gridnp",
+      "layer": "thm",
+      "label": "NP-hardness of power flow and dispatch",
+      "status": "proved",
+      "brief": "AC power-flow feasibility and unit commitment have both been proved NP-hard.",
+      "detail": "With a single time period and each unit either off or running at fixed power, supplying the load exactly is the subset-sum problem. This is hardness in the weak sense: with power counted in megawatts, one table updated unit by unit is enough. With several periods and minimum up and down times it is strongly NP-hard. In practice one relies on networks being close to trees, on tolerances and on solvers that report an error bound.",
+      "refs": [
+        {
+          "text": "Lehmann et al. 2016",
+          "url": "https://arxiv.org/pdf/1410.8253"
+        },
+        {
+          "text": "Bienstock–Verma 2019",
+          "url": "https://arxiv.org/pdf/1512.07315"
+        }
+      ]
+    },
+    {
+      "id": "d5_f_phase",
+      "layer": "form",
+      "label": "Lower the peak by choosing phases only",
+      "brief": "Amplitudes are fixed and only the phases can be chosen; make the peak of the waveform as small as possible.",
+      "detail": "x(t) = Σ A cos(kω₁t + φₖ). The RMS value is always A√(N/2); the goal is to minimize the maximum of |x|. With peak limit X, the amplitude available to each component is (X/C)√(2/N), where C is the crest factor. When C falls, the signal-to-noise ratio improves as 20lg, and the measurement time for the same accuracy shortens as C²."
+    },
+    {
+      "id": "d5_f_pr",
+      "layer": "form",
+      "label": "Positive-real impedance functions",
+      "brief": "A passive impedance has a nonnegative real part in the right half-plane.",
+      "detail": "The impedance of any port made of resistors, inductors, capacitors and ideal transformers is a positive-real rational function; conversely, every positive-real function can be realized by such a network. The Richards transformation R = [kZ(s) − sZ(k)]/[kZ(k) − sZ(s)] preserves positive realness without raising the degree; it is the key step in removing transformers."
+    },
+    {
+      "id": "d5_e_damp",
+      "layer": "eng",
+      "label": "Sizing the filter damping branch",
+      "status": "solved",
+      "brief": "Add a few components to the filter to suppress resonance.",
+      "detail": "In the literature the structure is fixed first, for example an RC or RL branch in parallel with the capacitor, and the optimal parameters are then sought. There are only two or three components and some ten possible connections, which can be optimized one by one. The constraints are loss, volume, tolerances and parasitics. We found no paper doing synthesis from an arbitrary impedance curve. Saving one or two components usually matters less than losses and tolerances.",
+      "refs": [
+        {
+          "text": "Beres et al. 2016",
+          "url": "https://doi.org/10.1109/JESTPE.2015.2507203"
+        }
+      ]
+    },
+    {
+      "id": "d5_e_emi",
+      "layer": "eng",
+      "label": "Spread spectrum for conducted EMI",
+      "status": "partial",
+      "brief": "Spread the spectral lines near the switching frequency.",
+      "detail": "In practice the carrier frequency or pulse position is mostly varied continuously, limited by low-frequency ripple, audible noise and the resolution bandwidth of the receiver; it is not a choice of ±1 in each period. In the \"one of two per period\" formulation, the known Rudin–Shapiro sequence already brings the peak down to only 3 dB above the average, while a random sequence of length 256 is about 8 dB above.",
+      "refs": [
+        {
+          "text": "Measurements at Politecnico di Torino",
+          "url": "https://iris.polito.it/retrieve/handle/11583/2696618/187769/TPEL2286258.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d5_e_dispatch",
+      "layer": "eng",
+      "label": "Power flow and unit dispatch",
+      "status": "solved",
+      "brief": "Every day an operating plan is needed that is feasible and close to the cheapest.",
+      "detail": "Engineering relies on mixed-integer solvers and relaxation methods and requires an error bound to be reported. For the Polish grid with more than three thousand nodes, the solution from semidefinite relaxation is at most 1% from the optimum. A single-period problem, rounded to megawatts, can be updated unit by unit with one table: 100 units and a load of ten thousand megawatts take about one million steps. Multi-period problems are harder and rely on the pruning and cutting planes of the solver.",
+      "refs": [
+        {
+          "text": "Madani et al.",
+          "url": "https://lavaei.ieor.berkeley.edu/SCOPF_2014.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d5_a_all",
+      "layer": "act",
+      "label": "Find all solutions offline, then choose",
+      "brief": "With few switching angles, eliminate variables, find the roots to get all solutions, and choose by total current distortion.",
+      "detail": "The three-phase case with three angles reduces to one cubic equation; the single-phase case reduces to a set of linear equations. Of the two solutions at a modulation index of 0.8, the second has about ten percent less harmonic current. One can also solve directly for the optimal pulse pattern and check how much is gained by dropping the symmetry. In the second step of the three-phase case, check that all three roots lie between 0 and 1 and are in the correct order."
+    },
+    {
+      "id": "d5_a_phase",
+      "layer": "act",
+      "label": "Formula phases plus an offline search",
+      "brief": "Start from Schroeder phases, search offline for a few minutes and store the result in a table.",
+      "detail": "This gives about 2 dB more. When the limit is at the output, use the estimated frequency response to replace the objective by the output peak. One can also inject a binary sequence instead, whose crest factor at the injection point is 1. For 31 components and a 2 A peak, each component rises from 0.065 A with equal phases to 0.285 A with formula phases, and to 0.367 A after the search."
+    },
+    {
+      "id": "d5_a_order",
+      "layer": "act",
+      "label": "Sweep startup for the worst control step",
+      "brief": "Use the standard order that fixes decisions from the first step onward, then sweep the startup phase and the initial current.",
+      "detail": "In the same five-step example, the worst case along one startup waveform is 1256 nodes; with other reference phases it reaches about 11,000, and with an initial current of rated amplitude in any direction about 94,000 (floating point). Reporting only the steady-state average time does not show this."
+    },
+    {
+      "id": "d5_a_table",
+      "layer": "act",
+      "label": "Count switch states with a determinant",
+      "brief": "Before listing a switching table, count how many states there should be, so that none is missed.",
+      "detail": "Short the voltage-type elements, delete the current-type elements, write the node admittance matrix and take the determinant. This applies only to the ideal switch model without resistance; diode direction, junction capacitance and the redundant variable of three-phase three-wire systems need separate treatment. For example, a single-phase full bridge gives 4, one flying-capacitor phase 4, one neutral-point-clamped phase 12 and a three-phase matrix converter 27."
+    }
+  ],
+  "links": [
+    {
+      "from": "d5_she",
+      "to": "f_poly",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "cos nα is a polynomial of degree n in cos α, so eliminating several harmonics is a system of polynomial equations. No approximation is involved; only waveform symmetry and ideal devices are assumed."
+    },
+    {
+      "from": "f_poly",
+      "to": "e_harm",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Given the number of switching angles, all solutions can be computed. Standards set limits, not zeros; engineers pick the set with low total distortion or solve directly for the optimal pulse pattern, so a general formula for the number of solutions is not needed."
+    },
+    {
+      "from": "d5_opp",
+      "to": "e_harm",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "The object studied is the engineering problem itself. The lower bound already shows how far a solution is from the optimum, about 0.1% in the one case reported explicitly. If the conjecture holds, it only adds the assurance that \"there is no need to search further\"."
+    },
+    {
+      "from": "d5_pte",
+      "to": "f_poly",
+      "kind": "tool",
+      "verdict": "unused",
+      "why": "Both use power sums and Newton's identities. The whole difficulty of the old problem is in integer solutions, while harmonic elimination wants real solutions between 0 and 1; an answer to one does not answer the other."
+    },
+    {
+      "from": "d5_littlewood",
+      "to": "e_harm",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "A beat frequency depends only on one ratio, that of carrier to fundamental, for which continued fractions are enough; the conjecture is about two real numbers. High-order sidebands also decay extremely fast and are negligible once the carrier ratio is moderately high."
+    },
+    {
+      "from": "d5_crest",
+      "to": "d5_f_phase",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "The RMS value of the injected current does not depend on the phases, and the peak is constrained by the current limit. Choosing phases to minimize the peak is therefore the engineering problem itself, with no assumption in between."
+    },
+    {
+      "from": "d5_f_phase",
+      "to": "e_measure",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Formula phases plus an offline search are already enough. Measured against the ideal lower limit of 1, about 2.8 dB remains, which a measurement 1.9 times as long makes up, so there is no need to wait for the exact minimum."
+    },
+    {
+      "from": "d5_sd",
+      "to": "f_sat",
+      "kind": "ideal",
+      "verdict": "unused",
+      "why": "A single-bit quantizer is a feedback loop with a hard switch, in the same class of piecewise-linear systems as loops with a limiter. For each design one can look for an invariant range of the state."
+    },
+    {
+      "from": "f_sat",
+      "to": "e_measure",
+      "kind": "tool",
+      "verdict": "unused",
+      "why": "The modulator in an isolated sampling chip can be checked design by design, or a cascade of low-order stages with overload reset can be used to guarantee that it does not diverge. A general necessary and sufficient criterion is not needed."
+    },
+    {
+      "from": "d5_flat",
+      "to": "d5_e_emi",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "It matches only when one of two pulses is chosen in each period. Actual spread spectrum varies the carrier frequency or position continuously; and even with a choice of two, a known construction already brings the peak to only 3 dB above."
+    },
+    {
+      "from": "d5_bd",
+      "to": "d5_f_pr",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Passive impedances are exactly the positive-real functions. The Bott–Duffin method lowers their degree round by round, and each round has explicit component values that can be substituted back and checked."
+    },
+    {
+      "from": "d5_resist",
+      "to": "d5_f_pr",
+      "kind": "ideal",
+      "verdict": "unused",
+      "why": "With resistors only, this is a special case of the same synthesis problem. Equivalent circuits in power electronics go the other way, from hardware to model, and may contain ideal transformers."
+    },
+    {
+      "from": "d5_f_pr",
+      "to": "d5_e_damp",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "For a damping branch the structure is fixed first and the parameters are tuned afterward; with only two or three components they can be optimized one by one. One rarely starts from an arbitrary impedance curve, so the general minimum number of components is not used."
+    },
+    {
+      "from": "d5_shannon",
+      "to": "f_graph",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Both treat switches as branches of a graph. Shannon asks how many contacts implement a logic function; a converter needs its voltage sources not shorted and its current sources not opened. These are different requirements."
+    },
+    {
+      "from": "d5_gi",
+      "to": "f_graph",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "Removing duplicate topologies asks exactly whether two labeled graphs are isomorphic. Circuit graphs are small and sparse and fast algorithms are available, so the complexity of the general case plays no role."
+    },
+    {
+      "from": "d5_maxtree",
+      "to": "f_graph",
+      "kind": "ideal",
+      "verdict": "unused",
+      "why": "The number of switch states equals the number of spanning trees, so it translates into \"which wiring has the most redundant states\". But what is useful is redundancy at particular levels, not the largest total."
+    },
+    {
+      "from": "d5_rota",
+      "to": "f_graph",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "They share the language of matroids. The matroids of circuit graphs can be represented over any field and are the simplest kind; the conjecture deals with far more complicated cases."
+    },
+    {
+      "from": "d5_tree",
+      "to": "f_graph",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "Short the voltage-type elements and delete the current-type elements: the spanning trees of the remaining switch graph are exactly all the determinate switch states, and their number is one determinant."
+    },
+    {
+      "from": "d5_minor",
+      "to": "f_graph",
+      "kind": "tool",
+      "verdict": "unused",
+      "why": "Closing a switch is a contraction and opening it a deletion, so each switch state is a minor of the original graph. The language fits, but the theorem gives no forbidden list and ignores component values."
+    },
+    {
+      "from": "f_graph",
+      "to": "e_topo",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Which switch states are determinate, how many there are, and whether one can move between them by exchanging one pair of switches at a time can all be read from the graph of the circuit, assuming ideal switches and no resistance."
+    },
+    {
+      "from": "d5_cvp",
+      "to": "f_int",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "After completing the square, the cost is indeed a search for the closest lattice point. But the theorem is about any dimension and any matrix; a converter has a fixed number of steps and a matrix fixed by the circuit, so it does not follow that the problem must be hard."
+    },
+    {
+      "from": "f_int",
+      "to": "e_mpc",
+      "kind": "same",
+      "verdict": "missing",
+      "why": "The form of the problem is the same, and a search with pruning finds the exact optimum. What is missing is an upper limit on how many nodes the worst case must try for a given converter and operating range; we found none."
+    },
+    {
+      "from": "f_int",
+      "to": "e_harm",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Minimizing distortion with finitely many levels and finitely many switchings is also an optimization over finite levels. Solved offline, time is not an obstacle."
+    },
+    {
+      "from": "d5_gridnp",
+      "to": "d5_e_dispatch",
+      "kind": "same",
+      "verdict": "unused",
+      "why": "The hardness obtained by reduction from subset sum is already a theorem. Engineering exploits networks close to trees, adjustable output and tolerances, and solvers report an error bound along with the solution, so it is not held back by this."
+    },
+    {
+      "from": "e_harm",
+      "to": "d5_a_all",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Compute all candidate switching angles offline, then choose the set with the lowest total distortion for the given filter and load, or use the optimal pulse pattern directly."
+    },
+    {
+      "from": "e_measure",
+      "to": "d5_a_phase",
+      "kind": "same",
+      "verdict": "works",
+      "why": "When the peak is constrained by the current limit, choosing phases raises the RMS value of the signal several times at the same peak, and the measurement time shortens as the square of the crest factor."
+    },
+    {
+      "from": "e_mpc",
+      "to": "d5_a_order",
+      "kind": "empirical",
+      "verdict": "works",
+      "why": "The worst sample occurs at startup and during large disturbances, and varies by a factor of tens with the startup phase and the initial current. Only by sweeping these conditions does one know whether the computation fits in one sample; numbers from another circuit cannot simply be reused."
+    },
+    {
+      "from": "e_topo",
+      "to": "d5_a_table",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The determinant directly gives the number of states there should be and can be used to check whether a switching table listed by hand has omissions."
+    }
+  ]
+}

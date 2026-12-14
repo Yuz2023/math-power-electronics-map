@@ -1,0 +1,370 @@
+{
+  "nodes": [
+    {
+      "id": "d2_jsr",
+      "layer": "math",
+      "label": "Is \"joint spectral radius < 1\" decidable?",
+      "year": 1987,
+      "status": "open",
+      "brief": "When several modes switch arbitrarily, does the error always die out? Is there one decision program that works for all matrices?",
+      "detail": "The joint spectral radius ρ is the largest average amplification per sample under arbitrary switching. For every length k, the k-th root of the spectral radius of a product of length k is a lower bound and the k-th root of its norm is an upper bound; both converge to ρ. If ρ<1, checking k one by one will eventually confirm it; if ρ≥1, there is no way to confirm it that is guaranteed to stop. Even for 2×2 matrices there is no answer. The difficulty lies only near ρ exactly equal to 1; with a margin, the upper and lower bounds can tell the cases apart.",
+      "refs": [
+        {
+          "text": "2004 list of open problems",
+          "url": "https://dcn.nat.fau.eu/wp-content/uploads/UnsolvedProblems_-BlondelMegretski_2004.pdf"
+        },
+        {
+          "text": "Shorten et al. 2007",
+          "url": "https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/wirth/Publikationen/stability-switched.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d2_finite",
+      "layer": "math",
+      "label": "Finiteness conjecture (rational matrices)",
+      "year": 1995,
+      "status": "open",
+      "brief": "Can the worst switching sequence always be taken periodic? For real matrices there are counterexamples; for rational matrices it is not known.",
+      "detail": "The conjecture says that the joint spectral radius is always attained on some finite cycle. It was disproved for real matrices in 2002, and an explicit counterexample with parameter about 0.749326546 was given in 2011. The rational case is open; the nonnegative rational case is equivalent to pairs of matrices with entries 0 and 1 only. Even if it holds, there is no computable upper bound on the cycle length. Within the family studied, the set of counterexample parameters has dimension zero, and decisions with a margin do not use it.",
+      "refs": [
+        {
+          "text": "Hare et al. 2011",
+          "url": "https://arxiv.org/abs/1006.2117"
+        },
+        {
+          "text": "Morris and Sidorov",
+          "url": "https://arxiv.org/abs/1107.3506"
+        }
+      ]
+    },
+    {
+      "id": "d2_finreal",
+      "layer": "math",
+      "label": "Finiteness conjecture (real matrices)",
+      "year": 1995,
+      "status": "refuted",
+      "brief": "For real matrices, the worst sequence need not be periodic.",
+      "detail": "Bousch and Mairesse disproved it in 2002; Blondel, Theys and Vladimirov gave another proof in 2003. An explicit counterexample is the pair of shear matrices [[1,1],[0,1]] and α[[1,0],[1,1]] with α about 0.749326546. In the worst sequence the proportion of the two matrices is irrational, so no finite cycle attains it. As α sweeps from 0 to 1, the proportion forms a staircase, and the counterexamples lie in extremely narrow places between the steps.",
+      "refs": [
+        {
+          "text": "Hare et al. 2011",
+          "url": "https://arxiv.org/abs/1006.2117"
+        }
+      ]
+    },
+    {
+      "id": "d2_mortal",
+      "layer": "math",
+      "label": "Can a product of 2×2 matrices be zero?",
+      "year": 1970,
+      "status": "claimed",
+      "brief": "Given a set of 2×2 matrices, can some product be the zero matrix? It has been claimed that no general algorithm exists; not peer reviewed.",
+      "detail": "For 3×3 matrices it was proved in 1970 that there is no general algorithm, and six 3×3 matrices are now known to suffice; for two 2×2 rational matrices there is an algorithm. The 2×2 case with any number of matrices stood open for 56 years. In November 2026 a preprint claimed that there is no general algorithm, using 5799 matrices; it is not peer reviewed. In a continuous-time circuit the matrix of each interval has determinant exp(t·trF)>0, so a product cannot be zero. The problem therefore does not match hardware.",
+      "refs": [
+        {
+          "text": "arXiv:2611.06562",
+          "url": "https://arxiv.org/abs/2611.06562"
+        },
+        {
+          "text": "Neary 2015",
+          "url": "https://doi.org/10.4230/LIPIcs.STACS.2015.649"
+        }
+      ]
+    },
+    {
+      "id": "d2_pfa",
+      "layer": "math",
+      "label": "Probabilistic automata, 3 to 5 states",
+      "year": 1981,
+      "status": "open",
+      "brief": "With three to five states, it is not known whether one can decide if the probability will cross a threshold.",
+      "detail": "With two states there is an algorithm (Claus 1981); with six states it is proved that there is no general algorithm; with positive matrices whose rows and columns all sum to 1, seven states are enough for there to be none. The cases of three, four and five states in between are open. The number of automaton states is not the number of storage elements of a circuit, so filling the gap would not by itself say anything about small circuits.",
+      "refs": [
+        {
+          "text": "Rote 2025",
+          "url": "https://arxiv.org/abs/2412.05198"
+        }
+      ]
+    },
+    {
+      "id": "d2_pcp",
+      "layer": "thm",
+      "label": "Post problem with five pairs is undecidable",
+      "year": 2015,
+      "status": "proved",
+      "brief": "Choosing and joining some word pairs, can the top and bottom rows be made equal? With five pairs there is no general algorithm.",
+      "detail": "Given some pairs of words, can one choose a string of indices so that the top row and the bottom row spell the same word? With two pairs there is an algorithm, with five there is none, and for three and four it is not known. Many undecidability results on matrix products and hybrid systems are derived from this problem.",
+      "refs": [
+        {
+          "text": "Neary 2015",
+          "url": "https://doi.org/10.4230/LIPIcs.STACS.2015.649"
+        }
+      ]
+    },
+    {
+      "id": "d2_jsr1",
+      "layer": "thm",
+      "label": "\"Joint spectral radius ≤ 1\" is undecidable",
+      "year": 2000,
+      "status": "proved",
+      "brief": "There is no general algorithm for deciding whether the products of two rational matrices always stay bounded.",
+      "detail": "Blondel and Tsitsiklis obtained this by transformation from the threshold problem for probabilistic automata: they construct two nonnegative rational matrices such that a word crossing the threshold exists if and only if some products grow without bound. Later work showed that two 47×47 matrices are enough. All constructions place the joint spectral radius exactly at 1, and the original paper states that it is unclear whether this has any implication for the problem of being less than 1. One therefore cannot say that \"switching stability is not computable\".",
+      "refs": [
+        {
+          "text": "Blondel and Tsitsiklis 2000",
+          "url": "https://www.mit.edu/~jnt/Papers/J081-00-vb-products.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d2_pfathr",
+      "layer": "thm",
+      "label": "Automaton threshold is undecidable",
+      "year": 1969,
+      "status": "proved",
+      "brief": "There is no general algorithm for deciding whether some input string makes the probability cross a threshold.",
+      "detail": "First proved by Nasu and Honda in 1969. Rote 2025 reduced it to seven states, threshold 1/7, positive matrix entries and rows and columns all summing to 1; the six matrices can be fixed in advance. The hard instances rely on comparing with the threshold exactly, with no tolerance.",
+      "refs": [
+        {
+          "text": "Rote 2025",
+          "url": "https://arxiv.org/abs/2412.05198"
+        }
+      ]
+    },
+    {
+      "id": "d2_bounds",
+      "layer": "thm",
+      "label": "Bounds on the joint spectral radius",
+      "year": 2008,
+      "status": "proved",
+      "brief": "With a margin, finite-length products or polynomial functions can decide whether arbitrary switching is stable.",
+      "detail": "For every k, max ρ(Φ_w)^(1/k) ≤ ρ ≤ max‖Φ_w‖^(1/k). Using polynomials of degree 2d instead of quadratic functions, the error factor of the estimate is m^(-1/(2d)), so when ρ≤1−ε it is enough to take 2d about ln m/ε: for two modes, degree 14 at 5% margin, degree 36 at 2% margin and degree 70 at 1% margin. Polytope methods start from the worst cycle and often give the exact value.",
+      "refs": [
+        {
+          "text": "Parrilo and Jadbabaie 2008",
+          "url": "https://arxiv.org/abs/0712.2887"
+        },
+        {
+          "text": "Guglielmi and Protasov",
+          "url": "https://arxiv.org/abs/1502.01192"
+        }
+      ]
+    },
+    {
+      "id": "d2_dwell",
+      "layer": "thm",
+      "label": "Dwell-time theorem",
+      "year": 1999,
+      "status": "proved",
+      "brief": "If each mode is stable, all share one steady state and each is held long enough, switching is stable.",
+      "detail": "Let ‖Φ^k‖ ≤ cρ^k. When each mode is held for more than ln c/ln(1/ρ) samples, the error shrinks in every interval and switching is stable. Take two matrices with eigenvalue 0.6: the largest amplification of one interval is 0.6^k(k+√(k²+1)). Holding for 4 samples admits a diverging sequence; holding for 5 samples makes arbitrary switching stable. The theorem requires that the modes share a steady state and that the switching instants are given externally; actual current-limit and fault-ride-through switching often satisfies neither.",
+      "refs": [
+        {
+          "text": "Liberzon and Morse 1999",
+          "url": "https://www.eng.yale.edu/controls/1999/basic.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d2_energy",
+      "layer": "thm",
+      "label": "Passive circuits share one stored energy",
+      "status": "proved",
+      "brief": "The energy stored in inductors and capacitors does not increase in any switch state, so arbitrary switching of the power stage is safe.",
+      "detail": "Subtract two waveforms with the same source and the same switching sequence: the power of the switch terms cancels, and the stored energy of the difference satisfies dV/dt = −rΔi² − Δv²/R ≤ −2μV, μ=min(r/L,1/(RC)). Under arbitrary switching the amplitude is multiplied by at most exp(−μT) each period. This assumes linear components, ideal switches and positive resistance. Constant-power loads, closed-loop control and core saturation are not covered."
+    },
+    {
+      "id": "d2_check",
+      "layer": "thm",
+      "label": "Finite-length check theorem",
+      "status": "proved",
+      "brief": "With uniform damping and a margin, checking switching sequences of finite length gives a guarantee for all time.",
+      "detail": "Let the error be multiplied by at most ρ<1 per sample, with initial deviation D, margin λ and ‖f‖ the largest sensitivity of the reading to a unit error: once the number of samples k exceeds ln(‖f‖D/λ)/ln(1/ρ), the limit can no longer be exceeded. When the modes have different steady states, first compute the long-run worst-case value; the error at sample k is then at most ‖f‖ρ^k R. This is a standard contraction argument.",
+      "refs": [
+        {
+          "text": "Asarin and Bouajjani 2001",
+          "url": "https://www.irif.fr/~asarin/papers/perturb.pdf"
+        }
+      ]
+    },
+    {
+      "id": "d2_eq",
+      "layer": "form",
+      "label": "Asking whether a threshold is met exactly",
+      "brief": "The limit equals the steady-state value exactly, or two states are required to be identical.",
+      "detail": "Asking whether a reading meets a threshold exactly, whether two states are exactly equal, or whether the joint spectral radius is exactly 1. The known undecidability proofs live at such exact values. Real hardware has noise, offset and timing errors. Add a small dead zone or tolerance and, with uniform damping, the problem becomes a check of finite length."
+    },
+    {
+      "id": "d2_limitcheck",
+      "layer": "eng",
+      "label": "Limit check under arbitrary switching",
+      "status": "solved",
+      "brief": "When the duty ratio or the mode jumps arbitrarily, can current or voltage exceed its limit?",
+      "detail": "Solved when there is uniform damping and the limit differs from the long-run worst-case value: first compute the long-run worst-case value, then get the number of periods to check from the formula. With two state variables, keep only the vertices of the convex hull of possible states at each step; this takes a few seconds. With more state variables, use polytopes to obtain an upper limit instead. When the margin is close to zero, report that the case cannot be resolved rather than answer yes or no. Component tolerances, saturation and discontinuous conduction must be accounted for separately."
+    },
+    {
+      "id": "d2_act",
+      "layer": "act",
+      "label": "Set the check length and the margin",
+      "brief": "Turn simulation scans into a guarantee for all time; where the case cannot be resolved, add margin or damping.",
+      "detail": "First look for a storage function that decreases in all modes. If no quadratic one is found, use upper and lower bounds instead of concluding at once that the system is unstable. With a decay factor per sample, get the number of periods to check from the formula and compute the long-run worst-case value. If the bounds cannot be separated or the worst-case value is too close to the limit, increase the margin or the damping. In the report, state the reading instants, the component values and the effects not included."
+    }
+  ],
+  "links": [
+    {
+      "from": "d2_jsr",
+      "to": "f_switch",
+      "kind": "ideal",
+      "verdict": "unused",
+      "why": "The period-by-period matrices of a converter multiplied together have exactly the form of this problem. But design asks for numerical values with a margin, not for a uniform decision program for all rational matrices."
+    },
+    {
+      "from": "d2_finite",
+      "to": "f_switch",
+      "kind": "ideal",
+      "verdict": "unused",
+      "why": "If it holds, the worst switching sequence can be taken periodic. Components have tolerances, so whether the worst sequence is exactly periodic has no measurable consequence, and it is not used when there is a margin."
+    },
+    {
+      "from": "d2_finreal",
+      "to": "f_switch",
+      "kind": "ideal",
+      "verdict": "unused",
+      "why": "The counterexample shows that checking only periodic sequences always falls slightly short at certain parameters. Such parameters are very rare, and with a margin the upper bound settles the question first."
+    },
+    {
+      "from": "d2_mortal",
+      "to": "f_switch",
+      "kind": "ideal",
+      "verdict": "broken",
+      "why": "In a continuous-time circuit the matrix of each interval has a positive determinant, so a product cannot be zero. Singular matrices occur only in ideal models with instantaneous voltage equalization or direct shorting."
+    },
+    {
+      "from": "d2_pfa",
+      "to": "d2_eq",
+      "kind": "ideal",
+      "verdict": "unused",
+      "why": "The difficulty exists only when the threshold is compared exactly, and the number of automaton states is not a number of circuit components."
+    },
+    {
+      "from": "d2_pfathr",
+      "to": "d2_eq",
+      "kind": "ideal",
+      "verdict": "works",
+      "why": "The undecidable question is whether a product of matrices crosses a threshold, with no tolerance allowed."
+    },
+    {
+      "from": "d2_pcp",
+      "to": "d2_eq",
+      "kind": "ideal",
+      "verdict": "works",
+      "why": "The question is whether two words are exactly equal. It becomes a question about states when the words are encoded as matrix products."
+    },
+    {
+      "from": "d2_jsr1",
+      "to": "d2_eq",
+      "kind": "same",
+      "verdict": "works",
+      "why": "The construction places the joint spectral radius exactly at 1. For designs that are below 1 with a margin, this negative result has no effect."
+    },
+    {
+      "from": "d2_bounds",
+      "to": "f_switch",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "Given the matrices and a margin, the upper and lower bounds separate stable from unstable in finitely many steps, and also give a decay factor per sample or a concrete diverging sequence."
+    },
+    {
+      "from": "d2_bounds",
+      "to": "f_sat",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "For the difference of two waveforms of a loop with a limiter, the matrix at each sample is a weighted average of the two closed loops with and without limiting. Stability under arbitrary switching therefore guarantees that the initial state is forgotten."
+    },
+    {
+      "from": "d2_dwell",
+      "to": "f_switch",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "When the modes share a steady state, the shortest holding time is computed from the initial amplification and decay factor of each mode; limiting how fast switching occurs then guarantees stability."
+    },
+    {
+      "from": "d2_energy",
+      "to": "f_switch",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The energy stored in inductors and capacitors is the same function for all switch states, and the power of the switch terms cancels. This gives a decay factor shared by all modes."
+    },
+    {
+      "from": "d2_energy",
+      "to": "d2_check",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "The decay of stored energy supplies the uniform damping that the check theorem needs. The factor per period is exp(−μT), computed directly from component values."
+    },
+    {
+      "from": "d2_check",
+      "to": "f_cert",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It turns a guarantee about infinitely long sequences into finitely many calculations. The sequence length and the error limit both have formulas, so others can recompute them independently."
+    },
+    {
+      "from": "d2_check",
+      "to": "d2_limitcheck",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "It directly gives how many switching periods to check, from the damping and the margin."
+    },
+    {
+      "from": "d2_eq",
+      "to": "d2_limitcheck",
+      "kind": "analogy",
+      "verdict": "broken",
+      "why": "Real hardware has noise, offset and timing errors, and a limit is never set right at the worst-case value. The zero-margin negative results therefore do not carry over to actual limit checks."
+    },
+    {
+      "from": "f_switch",
+      "to": "e_switchstab",
+      "kind": "ideal",
+      "verdict": "works",
+      "why": "Relaxing the changes of limiter, mode and duty ratio to arbitrary switching gives a conservative stability guarantee; real state-triggered switching takes fewer forms."
+    },
+    {
+      "from": "d2_dwell",
+      "to": "e_switchstab",
+      "kind": "tool",
+      "verdict": "missing",
+      "why": "The theorem requires a shared steady state and externally given instants. Constant-voltage and current-limit operation have different steady states, and switching is triggered by the state; a dwell condition with numbers is missing."
+    },
+    {
+      "from": "f_cert",
+      "to": "d2_limitcheck",
+      "kind": "tool",
+      "verdict": "works",
+      "why": "With many state variables enumeration is not feasible. Checking a set of polytope inequalities instead also gives an upper limit on the reading under arbitrary switching."
+    },
+    {
+      "from": "d2_limitcheck",
+      "to": "e_limit",
+      "kind": "same",
+      "verdict": "works",
+      "why": "Overcurrent and overvoltage checks under arbitrary duty-ratio or reference sequences are exactly this problem, provided that the uniform decay factor of the closed loop or power stage is computed first."
+    },
+    {
+      "from": "e_switchstab",
+      "to": "d2_act",
+      "kind": "empirical",
+      "verdict": "works",
+      "why": "When no quadratic function is found, do not reject the design at once but check again with upper and lower bounds, which are less conservative."
+    },
+    {
+      "from": "d2_limitcheck",
+      "to": "d2_act",
+      "kind": "empirical",
+      "verdict": "works",
+      "why": "Once the long-run worst-case value and the check length are computed, one sees directly whether the margin is enough. If it is too close to the limit, increase the margin or the damping instead of adding more computation."
+    }
+  ]
+}
